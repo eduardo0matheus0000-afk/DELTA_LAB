@@ -74,6 +74,7 @@ fun ApkAnalyzerScreen(modifier: Modifier = Modifier) {
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
+            result = null
             scope.launch {
                 isAnalyzing = true
                 errorMessage = null
@@ -217,8 +218,14 @@ private fun AnalysisResultCard(
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton(onClick = onExportText, enabled = exportsEnabled) { Text("Exportar TXT") }
-            OutlinedButton(onClick = onExportJson, enabled = exportsEnabled) { Text("Exportar JSON") }
+            OutlinedButton(
+        onClick = onExportText,
+        enabled = exportsEnabled,
+            ) { Text("Exportar TXT") }
+            OutlinedButton(
+        onClick = onExportJson,
+        enabled = exportsEnabled,
+            ) { Text("Exportar JSON") }
         }
     }
 }

@@ -55,7 +55,7 @@ object ApkReportFormatter {
         prefix = "[",
         postfix = "]",
         separator = ", ",
-        transform = String::toJsonString,
+        transform = { it.toJsonString() },
     )
 
     private fun String.toJsonString(): String = buildString {
