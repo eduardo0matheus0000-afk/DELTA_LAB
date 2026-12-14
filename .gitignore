@@ -5,3 +5,5 @@ local.properties
 *.iml
 *.apk
 *.aab
+captures/
+.DS_Store

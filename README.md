@@ -1,6 +1,6 @@
 # DELTA LAB
 
-Aplicativo Android nativo independente para pesquisa e simulação em ambientes próprios ou autorizados. A Missão 01 estabelece a identidade visual, navegação e estrutura dos módulos; recursos ainda não implementados são identificados claramente na interface.
+Aplicativo Android nativo independente para pesquisa e engenharia em projetos próprios ou ambientes autorizados. A Missão 01 estabelece o projeto Kotlin, identidade HUD, navegação funcional e nove destinos de módulo. Recursos ainda não implementados são identificados claramente; nenhuma análise ou resultado é simulado.
 
 ## Requisitos
 
@@ -11,10 +11,12 @@ Aplicativo Android nativo independente para pesquisa e simulação em ambientes 
 ## Compilar e instalar
 
 ```bash
-./gradlew testDebugUnitTest lintDebug assembleDebug
+./gradlew testDebugUnitTest
+./gradlew connectedDebugAndroidTest
+./gradlew lintDebug assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-O workflow **Android CI** também compila o APK em cada push e pull request e publica `delta-lab-debug-apk` como artefato para download.
+O workflow **Android CI** instala Java e Android SDK, executa testes unitários e instrumentados, lint, build e verificação do APK. Publica `DELTA-LAB-MISSION-01-DEBUG` como artefato em pushes e pull requests.
 
-Consulte [BUILD_GUIDE.md](BUILD_GUIDE.md), [DOCUMENTATION.md](DOCUMENTATION.md), [ARCHITECTURE.md](ARCHITECTURE.md) e [CHANGELOG.md](CHANGELOG.md).
+Consulte [documentação geral](DOCUMENTATION.md), [guia de build](docs/BUILD_GUIDE.md), [arquitetura](docs/ARCHITECTURE.md), [histórico](docs/CHANGELOG.md) e [estratégia de testes](tests/README.md).

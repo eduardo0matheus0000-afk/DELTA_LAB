@@ -1,18 +1,13 @@
 # Arquitetura
 
-DELTA LAB começa com um único módulo Gradle Android para manter a instalação e integração simples. Os limites lógicos são organizados por pacote dentro de `app/src/main/java/com/deltalab/app`:
+O projeto é separado em módulos Gradle para manter UI, contratos de módulos e inicialização do app desacoplados:
 
-- `core/design`: paleta e tema Material 3 DELTA LAB.
-- `core/navigation`: host de navegação, destinos e telas da aplicação.
-- `modules`: catálogo tipado de módulos e estado de disponibilidade.
-- `MainActivity`: inicialização Compose e persistência de preferência.
+- `:app`: atividade, navegação Compose, splash, dashboard, pesquisa, configurações e sobre.
+- `:core:designsystem`: tema DELTA LAB, paletas HUD e cartões/indicadores compartilhados.
+- `:modules:features`: catálogo com IDs estáveis, metadados tipados e detalhes de módulos em desenvolvimento.
 
-Cada módulo é definido pelo `ModuleCatalog`, com rota, nome, ícone, estado e seções planejadas. A disponibilidade exibida vem de um estado explícito (`AVAILABLE`/`IN_DEVELOPMENT`), permitindo a implementação incremental sem telas que aparentem estar completas.
+`FeatureCatalog` tem nove destinos. IDs e status formam o contrato para futuras implementações; o app encaminha os IDs para rotas de navegação estáveis. APK Analyzer e os seis laboratórios de engenharia exibem que ainda não estão implementados. Research Center e Configurações têm telas próprias; Sobre é um destino adicional.
 
-## Persistência e contratos
+As preferências de tema são salvas localmente com SharedPreferences. Não há histórico falso, análise simulada, permissões de rede nem dependências 3D nesta missão.
 
-SharedPreferences guarda a preferência do tema. Nenhuma base Room foi introduzida porque a Missão 01 não implementa dados estruturados duráveis nem histórico funcional. O seletor Android fornece URI de APK com permissão de leitura pontual; análise e persistência do histórico pertencem à Missão 02.
-
-## Dependências principais
-
-Kotlin, Android Gradle Plugin, Compose BOM, Material 3, Activity Compose e Navigation Compose. Versões estão centralizadas em `gradle/libs.versions.toml`.
+As versões dos plugins e bibliotecas Android são mantidas em `gradle/libs.versions.toml`.

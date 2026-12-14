@@ -6,8 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.deltalab.app.core.design.DeltaTheme
-import com.deltalab.app.core.navigation.DeltaApp
+import com.deltalab.core.designsystem.DeltaLabTheme
 
 class MainActivity : ComponentActivity() {
     private var darkTheme by mutableStateOf(true)
@@ -17,13 +16,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         darkTheme = preferences.getBoolean(KEY_DARK_THEME, true)
         setContent {
-            DeltaTheme(darkTheme = darkTheme) {
-                DeltaApp(
+            DeltaLabTheme(darkTheme = darkTheme) {
+                DeltaLabApp(
                     darkTheme = darkTheme,
                     onThemeChanged = { enabled ->
                         darkTheme = enabled
                         preferences.edit().putBoolean(KEY_DARK_THEME, enabled).apply()
-                    }
+                    },
                 )
             }
         }

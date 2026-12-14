@@ -29,27 +29,31 @@ class DeltaNavigationTest {
 
     @Test
     fun launchesDashboardAndOpensEveryModule() {
+        composeRule.onNodeWithText("INICIAR MISSÃO").performClick()
         composeRule.onAllNodesWithText("DELTA LAB").onFirst().assertIsDisplayed()
         listOf(
             "APK Analyzer", "Game Engineering", "Aim Lab", "ESP Lab",
-            "Memory Lab", "Combat Lab", "Weapon Lab", "Research Center"
+            "Memory Lab", "Combat Lab", "Weapon Lab"
         ).forEach { module ->
             composeRule.onNodeWithText(module).performScrollTo().performClick()
             composeRule.onAllNodesWithText(module).onLast().assertIsDisplayed()
+            composeRule.onNodeWithText("Este módulo ainda não está implementado.").assertIsDisplayed()
             composeRule.onNodeWithContentDescription("Voltar").performClick()
         }
     }
 
     @Test
     fun settingsCanBeOpenedAndThemeControlIsVisible() {
-        composeRule.onNodeWithContentDescription("Configurações").performClick()
+        composeRule.onNodeWithText("INICIAR MISSÃO").performClick()
+        composeRule.onNodeWithText("Ajustes").performClick()
         composeRule.onNodeWithText("Tema escuro").assertIsDisplayed()
         composeRule.onNodeWithText("Preferência salva neste dispositivo").assertIsDisplayed()
     }
 
     @Test
     fun themePreferenceIsPersisted() {
-        composeRule.onNodeWithContentDescription("Configurações").performClick()
+        composeRule.onNodeWithText("INICIAR MISSÃO").performClick()
+        composeRule.onNodeWithText("Ajustes").performClick()
         composeRule.onNode(isToggleable()).performClick()
         composeRule.waitForIdle()
 
@@ -57,5 +61,15 @@ class DeltaNavigationTest {
             composeRule.activity.getSharedPreferences("delta_lab_preferences", 0)
                 .getBoolean("dark_theme", true)
         )
+    }
+
+    @Test
+    fun researchAndAboutScreensAreReachableFromDashboardNavigation() {
+        composeRule.onNodeWithText("INICIAR MISSÃO").performClick()
+        composeRule.onNodeWithText("Pesquisa").performClick()
+        composeRule.onNodeWithText("O centro de pesquisa ainda está sendo estruturado.")
+            .assertIsDisplayed()
+        composeRule.onNodeWithText("Sobre").performClick()
+        composeRule.onNodeWithText("Versão 1.0.0 · Missão 01").assertIsDisplayed()
     }
 }

@@ -1,0 +1,54 @@
+package com.deltalab.app
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class NavigationAndComponentsTest {
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Before
+    fun clearThemePreference() {
+        composeRule.activity.getSharedPreferences("delta_lab_preferences", 0)
+            .edit().clear().commit()
+        composeRule.activityRule.scenario.recreate()
+    }
+
+    @Test
+    fun splashOpensDashboardAndModuleShowsHonestDevelopmentState() {
+        composeRule.onNodeWithText("INICIAR MISSÃO").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("Painel de operações").assertIsDisplayed()
+        composeRule.onNodeWithText("APK Analyzer").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("Este módulo ainda não está implementado.").assertIsDisplayed()
+        composeRule.onNodeWithText(
+            "Nenhuma análise ou resultado é produzido nesta versão. " +
+                "A integração será adicionada quando os recursos do módulo estiverem prontos.",
+        ).assertIsDisplayed()
+    }
+
+    @Test
+    fun dashboardNavigationOpensResearchSettingsAndAbout() {
+        composeRule.onNodeWithText("INICIAR MISSÃO").performClick()
+        composeRule.onNodeWithText("Pesquisa").performClick()
+        composeRule.onNodeWithText("O centro de pesquisa ainda está sendo estruturado.").assertIsDisplayed()
+        composeRule.onNodeWithText("Ajustes").performClick()
+        composeRule.onNodeWithText("Preferência salva neste dispositivo").assertIsDisplayed()
+        composeRule.onNodeWithText("Sobre").performClick()
+        composeRule.onNodeWithText("Versão 1.0.0 · Missão 01").assertIsDisplayed()
+    }
+
+    @Test
+    fun themeSwitchChangesTheAppAppearanceSetting() {
+        composeRule.onNodeWithText("INICIAR MISSÃO").performClick()
+        composeRule.onNodeWithText("Ajustes").performClick()
+        composeRule.onNodeWithContentDescription("Tema escuro").assertIsOn().performClick().assertIsOff()
+    }
+}

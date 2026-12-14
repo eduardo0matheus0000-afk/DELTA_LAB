@@ -1,10 +1,10 @@
 # Changelog
 
-## 0.1.0 — Missão 01
+## 1.0.0 — Missão 01
 
 - Fundação Android em Kotlin com Jetpack Compose e Material 3.
-- Identidade visual original DELTA LAB, tema escuro/claro e navegação celular.
-- Dashboard e oito módulos acessíveis com estado honesto de implementação.
-- Seletor de arquivo APK nativo; análise avançada reservada à Missão 02.
-- Configurações, informação de dispositivo sem permissões e persistência local do tema.
-- Testes unitários e de navegação; workflow de CI com APK debug como artefato.
+- Identidade visual original DELTA LAB, tema HUD escuro/claro e navegação celular.
+- Splash, dashboard, nove destinos de módulo, Research Center, Configurações e Sobre.
+- Módulos ainda não implementados aparecem explicitamente como tal; nenhum resultado é simulado.
+- Preferência visual persistida localmente.
+- Testes unitários e instrumentados; workflow Android CI com verificação e publicação do APK debug.

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DELTA_LAB"
-include(":app")
+rootProject.name = "DELTA-LAB"
+include(":app", ":core:designsystem", ":modules:features")
