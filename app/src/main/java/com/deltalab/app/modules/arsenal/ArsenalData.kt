@@ -124,6 +124,13 @@ class ArsenalRepository(
 
     fun saveSnapshot(snapshot: ArsenalSnapshot) = snapshotStore.write(snapshot)
 
+    fun addBundledRecords(): ArsenalSnapshot {
+        val current = snapshot()
+        val merged = BundledCatalog.mergeInto(current)
+        if (merged != current) saveSnapshot(merged)
+        return merged
+    }
+
     fun loadouts(): List<ArsenalLoadout> = loadoutStore.readLoadouts()
 
     fun saveLoadout(loadout: ArsenalLoadout) {

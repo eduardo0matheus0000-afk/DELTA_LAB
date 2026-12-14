@@ -54,7 +54,9 @@ object BuildCatalog {
             attachments.any {
                 it.compatibleWeaponIds.isNotEmpty() && build.weaponId !in it.compatibleWeaponIds
             } -> BuildCompatibility.INCOMPATIBLE
-            attachments.isEmpty() || attachments.any { it.compatibleWeaponIds.isEmpty() } ->
+            attachments.isEmpty() || attachments.any {
+                it.compatibleWeaponIds.isEmpty() || it.provenance.status != DataStatus.CONFIRMED
+            } ->
                 BuildCompatibility.UNVERIFIED
             else -> BuildCompatibility.COMPATIBLE
         }

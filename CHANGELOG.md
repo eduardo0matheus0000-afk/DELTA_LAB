@@ -15,7 +15,9 @@
 ## Catálogo de builds (em validação)
 
 - A aba "Recomendados" do Arsenal virou "Builds": cadastro e edição, filtros por arma, modo, edição e favoritas, acessórios por categoria e indicação de compatibilidade.
-- Código só é copiável quando confirmado, com edição, versão do jogo e link da fonte. Nenhum dado de jogo é embutido.
+- Código só é apresentado como confirmado com edição, versão do jogo e link da fonte.
+- Seis builds Garena de Guerra incluídas automaticamente, com fonte, marcadas como não confirmadas e copiáveis para teste.
+- Sete listas de acessórios de referência (edição não informada, não confirmadas), separadas dos códigos.
 - Registros salvos no formato anterior continuam legíveis. Armas e acessórios ainda não têm marcação de edição.
 
 ## 1.0.0 — Missão 01

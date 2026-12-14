@@ -90,7 +90,7 @@ internal fun BuildsTab(
         if (builds.isEmpty()) {
             EmptyDataCard(
                 "Nenhuma build encontrada",
-                "Builds e códigos só entram com fonte identificada; nenhum é criado artificialmente.",
+                "Ajuste os filtros. Builds e códigos só entram com fonte identificada.",
             )
         }
         builds.forEach { build ->
@@ -157,6 +157,10 @@ internal fun BuildsTab(
                             ) { Text("Copiar código") }
                         } else {
                             Text("Código não confirmado: ${build.buildCode}", color = MutedText)
+                            OutlinedButton(
+                                onClick = { clipboard.setText(AnnotatedString(build.buildCode)) },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) { Text("Copiar para testar (não confirmado)") }
                         }
                     }
                     Button(

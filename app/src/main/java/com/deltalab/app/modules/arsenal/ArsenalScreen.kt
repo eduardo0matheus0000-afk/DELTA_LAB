@@ -83,7 +83,7 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
 
     LaunchedEffect(repository) {
         try {
-            snapshot = repository.snapshot()
+            snapshot = repository.addBundledRecords()
             loadouts = repository.loadouts()
             favoriteWeaponIds = repository.favoriteWeaponIds()
             favoriteBuildIds = repository.favoriteBuildIds()
