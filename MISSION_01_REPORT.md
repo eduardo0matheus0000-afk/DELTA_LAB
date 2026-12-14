@@ -28,3 +28,19 @@ O build local não foi executado porque este ambiente não tem Android SDK; os r
 ## Artefato publicado
 
 O workflow publicou `DELTA-LAB-MISSION-01-DEBUG` (artefato ID `16797407764`): [baixar APK debug](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49365005414/artifacts/16797407764).
+
+## Missão 02 — reforço do APK Analyzer e CI do PR #1
+
+A validação final do commit `9c52492f60b20288e45b1f3b01a8c477b1e32432` passou na [execução manual 49390804224](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49390804224):
+
+- Testes unitários: aprovados.
+- Lint (`lintDebug`): aprovado.
+- Testes instrumentados (`connectedDebugAndroidTest`): 11/11 aprovados em API 35. Cobrem abertura do seletor de APK, análise de metadados e SHA-256, leitura de permissão/componentes por uma APK de teste, histórico limitado aos 20 registros e exportação TXT/JSON.
+- Build (`assembleDebug`), integridade ZIP e inspeção `aapt`: aprovados; pacote `com.deltalab.app`, versão `1.0.0`, label `DELTA LAB`.
+- Artefato debug publicado: [DELTA-LAB-MISSION-01-DEBUG, ID 16809987491](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49390804224/artifacts/16809987491).
+
+A primeira rodada instrumentada teve uma falha no teste de metadados; a cobertura foi ajustada para validar permissões declaradas em uma APK de fixture e a rodada final passou integralmente.
+
+### Estado do workflow e merge
+
+As execuções automáticas [`push` 49390774587](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49390774587) e [`pull_request` 49390791409](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49390791409) para o commit testado terminaram com `action_required` e sem jobs. A execução manual do mesmo commit passou, o que indica bloqueio anterior à execução dos jobs, não uma falha do build. O workflow declara `contents: read`; nenhuma configuração de segurança foi modificada. A API negou leitura das configurações de Actions e proteção do branch (403), portanto não foi possível determinar se há uma exigência específica de aprovação. O PR continua aberto e com estado de merge `UNSTABLE`; confirme/resolva o gate do GitHub antes de considerar o merge.
