@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.DeltaLab" parent="Theme.DeltaLab.Base">
+        <item name="android:windowSplashScreenBackground">#0B0D0B</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/delta_mark</item>
+    </style>
+</resources>

@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <application>
+        <activity
+            android:name="com.deltalab.app.modules.apkanalyzer.AnalyzerFixtureActivity"
+            android:exported="false" />
+        <service
+            android:name="com.deltalab.app.modules.apkanalyzer.AnalyzerFixtureService"
+            android:exported="false" />
+        <receiver
+            android:name="com.deltalab.app.modules.apkanalyzer.AnalyzerFixtureReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

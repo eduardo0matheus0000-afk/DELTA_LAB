@@ -1,20 +1,23 @@
 # DELTA LAB
 
-Aplicativo Android nativo independente para pesquisa e simulação em ambientes próprios ou autorizados. A Missão 01 estabelece a identidade visual, navegação e estrutura dos módulos; recursos ainda não implementados são identificados claramente na interface.
+Aplicativo Android nativo independente para pesquisa e engenharia em projetos próprios ou ambientes autorizados. O projeto usa Kotlin, Jetpack Compose, identidade HUD e nove destinos de módulo. O APK Analyzer inspeciona arquivos locais sem instalar, executar ou enviar o APK; os demais módulos ainda em desenvolvimento são identificados claramente.
 
 ## Requisitos
 
 - Android Studio compatível com Android Gradle Plugin 8.13.2
 - JDK 17
-- Android SDK Platform 35 e Build Tools instalados pelo SDK Manager
+- Android SDK Platform 36 e Build Tools 36.0.0 instalados pelo SDK Manager
+- Android 8.0 (API 26) ou superior para instalação; compileSdk 36 e targetSdk 35
 
 ## Compilar e instalar
 
 ```bash
-./gradlew testDebugUnitTest lintDebug assembleDebug
+./gradlew testDebugUnitTest
+./gradlew connectedDebugAndroidTest
+./gradlew lintDebug assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-O workflow **Android CI** também compila o APK em cada push e pull request e publica `delta-lab-debug-apk` como artefato para download.
+O workflow **Android CI** instala Java e Android SDK, executa testes unitários e instrumentados, lint, build e verificação do APK. Publica `DELTA-LAB-MISSION-01-DEBUG` como artefato em pushes e pull requests. A validação bem-sucedida da Missão 01 está registrada no [relatório](MISSION_01_REPORT.md).
 
-Consulte [BUILD_GUIDE.md](BUILD_GUIDE.md), [DOCUMENTATION.md](DOCUMENTATION.md), [ARCHITECTURE.md](ARCHITECTURE.md) e [CHANGELOG.md](CHANGELOG.md).
+Consulte [documentação geral](DOCUMENTATION.md), [guia de build](docs/BUILD_GUIDE.md), [arquitetura](docs/ARCHITECTURE.md), [histórico](docs/CHANGELOG.md) e [estratégia de testes](tests/README.md).
