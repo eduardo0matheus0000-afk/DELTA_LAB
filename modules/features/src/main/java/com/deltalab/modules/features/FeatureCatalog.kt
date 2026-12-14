@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 
 enum class ModuleStatus {
     AVAILABLE,
+    PARTIAL,
     IN_DEVELOPMENT,
 }
 
@@ -72,9 +73,9 @@ object FeatureCatalog {
         FeatureDefinition(
             id = "weapon-lab",
             title = "Weapon Lab",
-            summary = "Laboratório de parâmetros de armamento em protótipos próprios.",
+            summary = "Catálogo, modificações e loadouts com procedência dos dados.",
             icon = Icons.Outlined.SportsEsports,
-            status = ModuleStatus.IN_DEVELOPMENT,
+            status = ModuleStatus.PARTIAL,
         ),
         FeatureDefinition(
             id = "research-center",

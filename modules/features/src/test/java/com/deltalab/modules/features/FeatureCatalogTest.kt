@@ -12,7 +12,8 @@ class FeatureCatalogTest {
     fun catalogContainsNineDistinctDestinationsWithHonestAvailability() {
         assertEquals(9, FeatureCatalog.modules.size)
         assertEquals(9, FeatureCatalog.modules.map { it.id }.toSet().size)
-        assertEquals(7, FeatureCatalog.modules.count { it.status == ModuleStatus.IN_DEVELOPMENT })
+        assertEquals(6, FeatureCatalog.modules.count { it.status == ModuleStatus.IN_DEVELOPMENT })
+        assertEquals(ModuleStatus.PARTIAL, FeatureCatalog.find("weapon-lab")?.status)
         assertEquals(ModuleStatus.AVAILABLE, FeatureCatalog.find("settings")?.status)
         assertEquals(ModuleStatus.AVAILABLE, FeatureCatalog.find("apk-analyzer")?.status)
         assertTrue(FeatureCatalog.modules.all { it.title.isNotBlank() && it.summary.isNotBlank() })

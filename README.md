@@ -1,6 +1,6 @@
 # DELTA LAB
 
-Aplicativo Android nativo independente para pesquisa e engenharia em projetos próprios ou ambientes autorizados. O projeto usa Kotlin, Jetpack Compose, identidade HUD e nove destinos de módulo. O APK Analyzer inspeciona arquivos locais sem instalar, executar ou enviar o APK; os demais módulos ainda em desenvolvimento são identificados claramente.
+Aplicativo Android nativo independente para pesquisa e engenharia em projetos próprios ou ambientes autorizados. O projeto usa Kotlin, Jetpack Compose, identidade HUD e nove destinos de módulo. O APK Analyzer inspeciona arquivos locais sem instalar, executar ou enviar o APK. Weapon Lab oferece organização de catálogo e loadouts com armazenamento local e procedência explícita; dados do jogo não são inventados e ainda dependem de fonte externa verificada.
 
 ## Requisitos
 

@@ -5,6 +5,13 @@
 - Implementado APK Analyzer local: leitura de metadados e componentes, SHA-256 do APK e certificados, histórico dos últimos 20 resultados e exportação TXT/JSON.
 - A inspeção usa o seletor nativo; nenhum APK é instalado, executado ou enviado.
 
+## Missão 03 — Arsenal
+
+- Arsenal Compose com pesquisa, filtros de categoria, detalhes, cadastro de armas/acessórios com procedência, favoritos e recomendações baseadas somente em dados recebidos.
+- Criação, edição, exclusão e persistência local de loadouts; comparação de atributos mantém campos desconhecidos como indisponíveis.
+- Contratos para catálogo remoto versionado e agendamento futuro; nenhuma fonte real ou dado de jogo é embutido.
+- Testes unitários e instrumentados para filtros, codecs, navegação e persistência.
+
 ## 1.0.0 — Missão 01
 
 - Fundação Android em Kotlin com Jetpack Compose e Material 3.

@@ -87,10 +87,10 @@ private fun FeatureCard(feature: FeatureDefinition, onClick: () -> Unit) {
                 maxLines = 3,
             )
             StatusBadge(
-                if (feature.status == ModuleStatus.AVAILABLE) {
-                    "Disponível"
-                } else {
-                    "Em desenvolvimento"
+                when (feature.status) {
+                    ModuleStatus.AVAILABLE -> "Disponível"
+                    ModuleStatus.PARTIAL -> "Parcial · dados pendentes"
+                    ModuleStatus.IN_DEVELOPMENT -> "Em desenvolvimento"
                 },
             )
             Icon(
