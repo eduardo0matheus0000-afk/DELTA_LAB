@@ -44,3 +44,18 @@ A APK de fixture fornece uma permissão e componentes explícitos para a valida�
 ### Estado do workflow e merge
 
 As execuções automáticas [`push` 49390774587](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49390774587) e [`pull_request` 49390791409](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49390791409) para o commit testado terminaram com `action_required` e sem jobs. A execução manual do mesmo commit passou, o que indica bloqueio anterior à execução dos jobs, não uma falha do build. O workflow declara `contents: read`; nenhuma configuração de segurança foi modificada. A API negou leitura das configurações de Actions e proteção do branch (403), portanto não foi possível determinar se há uma exigência específica de aprovação. O PR continua aberto e com estado de merge `UNSTABLE`; confirme/resolva o gate do GitHub antes de considerar o merge.
+
+## Missão 03 — validação do HEAD informado
+
+HEAD solicitado e validado: `804d82a0c8f57fceece8fbc523dd1c76118800d2`. Comparado ao commit previamente validado `bef28445cfd3896415b9246a66b5817622a9aed1`, o diff contém apenas `DOCUMENTATION.md` e `MISSION_01_REPORT.md`; não há diferenças em código, testes, dependências ou workflow.
+
+A [execução manual 49403883069](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49403883069), iniciada no branch do PR e confirmada no SHA completo acima, passou:
+
+- `testDebugUnitTest`: aprovado.
+- `lintDebug`: aprovado.
+- `connectedDebugAndroidTest`: 11/11 testes aprovados em emulador API 35.
+- `assembleDebug`: aprovado.
+- Integridade ZIP e `aapt`: aprovados; `com.deltalab.app`, versão `1.0.0`, label `DELTA LAB`.
+- Novo artefato `DELTA-LAB-MISSION-01-DEBUG`: [ID 16814873923](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49403883069/artifacts/16814873923).
+
+O check `Test, lint and build debug APK` dessa execução aparece como `success` no HEAD do PR. A execução automática `pull_request` 49401311005 continua `action_required` e sem jobs; os endpoints de aprovações e deployments pendentes retornaram listas vazias. As leituras das configurações de Actions, aprovação de contribuidor e checks obrigatórios/proteção do branch retornaram 403; a consulta de rulesets também não foi permitida para este repositório privado. Assim, a causa exata da política automática e a lista de checks obrigatórios permanecem não confirmadas. Nenhuma configuração de segurança foi alterada.

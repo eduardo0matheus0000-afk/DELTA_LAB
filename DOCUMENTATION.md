@@ -18,6 +18,8 @@ Na validação final da Missão 02, o [workflow manual 49397429716](https://gith
 
 O evento automático `pull_request` permanece `action_required` e não criou jobs. A execução manual do mesmo commit passou; a leitura das configurações de Actions/proteção do branch foi negada pela API (403), portanto a exigência exata de aprovação ainda precisa ser confirmada no GitHub. Nenhuma configuração de segurança foi alterada.
 
+Na Missão 03, o HEAD `804d82a0c8f57fceece8fbc523dd1c76118800d2` foi validado diretamente pela [execução manual 49403883069](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49403883069): testes unitários, lint, 11/11 instrumentados em API 35, `assembleDebug`, integridade ZIP e inspeção `aapt` passaram. O artefato foi publicado (ID `16814873923`). O diff desde `bef28445cfd3896415b9246a66b5817622a9aed1` contém apenas atualizações de `DOCUMENTATION.md` e `MISSION_01_REPORT.md`, sem diferenças de código.
+
 ## Versões da toolchain
 
 | Componente | Versão |
