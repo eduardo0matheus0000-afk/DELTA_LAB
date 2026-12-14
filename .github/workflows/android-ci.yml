@@ -28,6 +28,9 @@ jobs:
           sudo rm -rf /usr/share/dotnet
           df -h /
 
+      - name: Enable KVM access for Android emulator
+        run: sudo chmod 666 /dev/kvm
+
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
@@ -52,13 +55,12 @@ jobs:
 
       - name: Run Compose instrumentation tests
         uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 35
           arch: x86_64
           target: google_apis
           profile: pixel_2
+          disable-linux-hw-accel: false
           script: ./gradlew connectedDebugAndroidTest
 
       - name: Assemble debug APK
