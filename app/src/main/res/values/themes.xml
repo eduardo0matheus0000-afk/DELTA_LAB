@@ -1,12 +1,11 @@
 <resources>
-    <style name="Theme.DeltaLab" parent="android:style/Theme.Material.Light.NoActionBar">
+    <style name="Theme.DeltaLab.Base" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:statusBarColor">#0B0D0B</item>
         <item name="android:navigationBarColor">#0B0D0B</item>
         <item name="android:colorAccent">#C5F467</item>
         <item name="android:windowActionModeOverlay">true</item>
-        <item name="android:windowSplashScreenBackground">#0B0D0B</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/delta_mark</item>
     </style>
+    <style name="Theme.DeltaLab" parent="Theme.DeltaLab.Base" />
 </resources>
