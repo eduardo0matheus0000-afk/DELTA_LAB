@@ -12,7 +12,7 @@ O tema escuro/claro é persistido localmente com SharedPreferences. A versão in
 
 ## CI
 
-`.github/workflows/android-ci.yml` configura Java 17, libera espaço e KVM no runner, instala Android SDK Platform 36 e Build Tools 36.0.0, executa testes unitários, sete testes instrumentados em API 35, lint, compilação e verificação do APK. Publica `DELTA-LAB-MISSION-01-DEBUG` como artefato em push e pull request. A [execução aprovada](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49361455880) gerou e verificou o APK.
+`.github/workflows/android-ci.yml` configura Java 17, libera espaço e KVM no runner, instala Android SDK Platform 36 e Build Tools 36.0.0, executa testes unitários, sete testes instrumentados em API 35, lint, compilação e verificação do APK. Publica `DELTA-LAB-MISSION-01-DEBUG` como artefato em push e pull request. A [execução aprovada](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49365005414) gerou e verificou o APK.
 
 ## Versões da toolchain
 

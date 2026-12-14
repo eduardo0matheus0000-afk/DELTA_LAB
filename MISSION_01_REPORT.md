@@ -14,7 +14,7 @@ Projeto Android nativo em Kotlin com Jetpack Compose, Material 3, Navigation Com
 
 ## Validação
 
-Execução aprovada do GitHub Actions: [49361455880](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49361455880), no commit `088a81ee9339bada087565e224ed94eb5f25ffee`.
+Execução aprovada do GitHub Actions: [49365005414](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49365005414), no commit `45c7475f8e4f19aec9d8ef2aa0509573551ba95e`.
 
 - `testDebugUnitTest`: aprovado.
 - `lintDebug`: aprovado.
@@ -27,4 +27,4 @@ O build local não foi executado porque este ambiente não tem Android SDK; os r
 
 ## Artefato publicado
 
-O workflow publicou `DELTA-LAB-MISSION-01-DEBUG` (artefato ID `16797485323`): [baixar APK debug](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49361455880/artifacts/16797485323).
+O workflow publicou `DELTA-LAB-MISSION-01-DEBUG` (artefato ID `16797407764`): [baixar APK debug](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49365005414/artifacts/16797407764).

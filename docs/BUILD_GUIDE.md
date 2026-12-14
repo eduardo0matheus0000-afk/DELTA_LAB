@@ -16,4 +16,4 @@
 ./gradlew assembleDebug
 ```
 
-O APK debug é gerado em `app/build/outputs/apk/debug/app-debug.apk`. Para compilar localmente, configure `ANDROID_HOME` ou `ANDROID_SDK_ROOT` para o SDK instalado. O CI instala Java e Android SDK automaticamente. A [validação bem-sucedida da Missão 01](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49361455880) executou testes, lint, build e verificação do APK.
+O APK debug é gerado em `app/build/outputs/apk/debug/app-debug.apk`. Para compilar localmente, configure `ANDROID_HOME` ou `ANDROID_SDK_ROOT` para o SDK instalado. O CI instala Java e Android SDK automaticamente. A [validação bem-sucedida da Missão 01](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49365005414) executou testes, lint, build e verificação do APK.
