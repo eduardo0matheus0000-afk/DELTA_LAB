@@ -23,6 +23,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Free disk space for Android emulator
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          df -h /
+
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
@@ -52,10 +57,6 @@ jobs:
           arch: x86_64
           target: google_apis
           profile: pixel_2
-          pre-emulator-launch-script: |
-            config="$ANDROID_AVD_HOME/test.avd/config.ini"
-            sed -i '/^disk.dataPartition.size=/d' "$config"
-            printf '%s\n' 'disk.dataPartition.size=4096M' >> "$config"
           script: ./gradlew connectedDebugAndroidTest
 
       - name: Assemble debug APK
