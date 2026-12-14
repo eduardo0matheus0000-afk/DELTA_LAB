@@ -23,6 +23,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: 12266719
+          accept-android-sdk-licenses: true
+          packages: platform-tools
+
       - name: Install Android SDK platforms and emulator
         run: |
           sdkmanager --licenses < <(yes) > /dev/null
