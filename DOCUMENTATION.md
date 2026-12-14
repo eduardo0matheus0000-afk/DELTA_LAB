@@ -10,6 +10,16 @@ Os nove destinos de módulo estão definidos por contratos com IDs estáveis. O 
 
 O tema escuro/claro é persistido localmente com SharedPreferences. A versão inicial não solicita permissões sensíveis, não contém telemetria nem comunicação de rede.
 
+## Missão 03 — Arsenal
+
+Weapon Lab agora oferece catálogo pesquisável por categoria e favoritos, detalhes, registros de acessórios, montagem/edição/exclusão de loadouts persistidos localmente, recomendações recebidas no snapshot de dados e comparação de recuo, precisão, estabilidade e mobilidade. A interface é Compose responsiva para telas móveis. Atributos ausentes aparecem como “—”; valores são apresentados sem normalização ou interpretação que não exista na fonte.
+
+Não há dados de armas, acessórios, atributos ou recomendações embutidos: o repositório não contém uma fonte verificável do Delta Force Mobile. Cadastros manuais exigem nome e fonte, começam como **não confirmados**, e podem ser identificados como confirmados ou desatualizados pelo usuário. A aplicação não valida independentemente essas declarações.
+
+O snapshot local é versionado e guarda origem, fonte, URL e data por registro; loadouts e favoritos usam armazenamento local. `RemoteArsenalDataSource`, `ArsenalRepository.refreshFromRemote` e `ArsenalSyncScheduler` definem os pontos de integração, com preservação de registros locais ao incorporar snapshots remotos. Não há endpoint remoto, worker WorkManager nem notificações configurados nesta entrega; sincronização é exibida como não configurada e os dados locais continuam disponíveis offline.
+
+Cobertura adicionada: testes unitários de codec, procedência, filtros, atributos opcionais e versionamento/sync; teste instrumentado da persistência de loadouts e favoritos; teste de navegação até a interface do Arsenal e seus editores. Resultados de validação desta branch serão registrados após CI.
+
 ## CI
 
 `.github/workflows/android-ci.yml` configura Java 17, libera espaço e KVM no runner, instala Android SDK Platform 36 e Build Tools 36.0.0, executa testes unitários, lint, testes instrumentados em API 35, compilação e verificação do APK. Publica `DELTA-LAB-MISSION-01-DEBUG` como artefato.

@@ -38,6 +38,7 @@ import com.deltalab.app.screens.ResearchScreen
 import com.deltalab.app.screens.SettingsScreen
 import com.deltalab.app.screens.SplashScreen
 import com.deltalab.app.modules.ApkAnalyzerScreen
+import com.deltalab.app.modules.arsenal.ArsenalScreen
 
 object Destinations {
     const val Splash = "splash"
@@ -181,6 +182,8 @@ fun DeltaLabApp(
                     )
                 } else if (feature.id == "apk-analyzer") {
                     ApkAnalyzerScreen(modifier = Modifier.fillMaxSize())
+                } else if (feature.id == "weapon-lab") {
+                    ArsenalScreen(modifier = Modifier.fillMaxSize())
                 } else {
                     FeatureDetailScreen(feature, modifier = Modifier.fillMaxSize())
                 }

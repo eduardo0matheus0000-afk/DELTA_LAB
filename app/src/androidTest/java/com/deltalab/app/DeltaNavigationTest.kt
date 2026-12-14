@@ -45,6 +45,9 @@ class DeltaNavigationTest {
             composeRule.onAllNodesWithText(module).onLast().assertIsDisplayed()
             if (module == "APK Analyzer") {
                 composeRule.onNodeWithText("Selecionar arquivo APK").assertIsDisplayed()
+            } else if (module == "Weapon Lab") {
+                composeRule.onNodeWithText("Arsenal").assertIsDisplayed()
+                composeRule.onNodeWithText("Acessórios").assertIsDisplayed()
             } else {
                 composeRule.onNodeWithText("Este módulo ainda não está implementado.").assertIsDisplayed()
             }
@@ -81,5 +84,19 @@ class DeltaNavigationTest {
             .assertIsDisplayed()
         composeRule.onNodeWithText("Sobre").performClick()
         composeRule.onNodeWithText("Versão 1.0.0 · Missão 01").assertIsDisplayed()
+    }
+
+    @Test
+    fun arsenalTabsAndWeaponEditorAreReachable() {
+        composeRule.onNodeWithText("INICIAR MISSÃO").performClick()
+        composeRule.onNodeWithTag("dashboard_feature_grid").performScrollToNode(hasText("Weapon Lab"))
+        composeRule.onNodeWithText("Weapon Lab").performClick()
+        composeRule.onNodeWithText("Arsenal").assertIsDisplayed()
+        composeRule.onNodeWithText("Armas").assertIsDisplayed()
+        composeRule.onNodeWithText("Acessórios").performClick()
+        composeRule.onNodeWithText("Adicionar acessório").performClick()
+        composeRule.onNodeWithText("Fonte").assertIsDisplayed()
+        composeRule.onNodeWithText("Cancelar").performClick()
+        composeRule.onNodeWithContentDescription("Voltar").performClick()
     }
 }
