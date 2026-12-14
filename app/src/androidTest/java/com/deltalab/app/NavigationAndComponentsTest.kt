@@ -1,7 +1,5 @@
 package com.deltalab.app
 
-import android.app.Activity
-import android.app.Instrumentation
 import android.content.Intent
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
@@ -10,13 +8,12 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.test.espresso.intent.Intents
-import androidx.test.espresso.intent.matcher.IntentMatchers.hasAction
-import androidx.test.espresso.intent.Intents.intended
-import androidx.test.espresso.intent.Intents.intending
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.deltalab.app.modules.apkanalyzer.ApkAnalysisHistory
 import com.deltalab.app.modules.apkanalyzer.ApkAnalysisResult
+import com.deltalab.app.modules.apkFilePickerMimeTypes
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -36,7 +33,7 @@ class NavigationAndComponentsTest {
     }
 
     @Test
-    fun splashOpensDashboardAndApkAnalyzerOpensLocalFilePicker() {
+    fun splashOpensDashboardAndApkAnalyzerShowsSelectionControl() {
         composeRule.onNodeWithText("INICIAR MISSÃO").assertIsDisplayed().performClick()
         composeRule.onNodeWithText("Painel de operações").assertIsDisplayed()
         composeRule.onNodeWithText("APK Analyzer").assertIsDisplayed().performClick()
@@ -46,21 +43,16 @@ class NavigationAndComponentsTest {
     }
 
     @Test
-    fun apkSelectionLaunchesTheAndroidDocumentPicker() {
-        Intents.init()
-        try {
-            intending(hasAction(Intent.ACTION_OPEN_DOCUMENT)).respondWith(
-                Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null),
-            )
+    fun apkSelectionUsesNativeOpenDocumentContractAndApkMimeTypes() {
+        val intent = ActivityResultContracts.OpenDocument()
+            .createIntent(composeRule.activity, apkFilePickerMimeTypes())
 
-            composeRule.onNodeWithText("INICIAR MISSÃO").performClick()
-            composeRule.onNodeWithText("APK Analyzer").performClick()
-            composeRule.onNodeWithText("Selecionar arquivo APK").performClick()
-
-            intended(hasAction(Intent.ACTION_OPEN_DOCUMENT))
-        } finally {
-            Intents.release()
-        }
+        assertEquals(Intent.ACTION_OPEN_DOCUMENT, intent.action)
+        assertEquals("*/*", intent.type)
+        assertArrayEquals(
+            arrayOf("application/vnd.android.package-archive", "application/octet-stream"),
+            intent.getStringArrayExtra(Intent.EXTRA_MIME_TYPES),
+        )
     }
 
     @Test

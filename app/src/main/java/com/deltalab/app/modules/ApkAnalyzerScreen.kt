@@ -137,7 +137,7 @@ fun ApkAnalyzerScreen(modifier: Modifier = Modifier) {
                 }
                 Button(
                     onClick = {
-                        picker.launch(arrayOf("application/vnd.android.package-archive", "application/octet-stream"))
+                        picker.launch(apkFilePickerMimeTypes())
                     },
                     enabled = !isAnalyzing && !isExporting,
                     modifier = Modifier.fillMaxWidth(),
@@ -314,3 +314,6 @@ private fun saveReport(
 private fun formatDate(epochMillis: Long): String =
     DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, Locale("pt", "BR"))
         .format(Date(epochMillis))
+
+internal fun apkFilePickerMimeTypes(): Array<String> =
+    arrayOf("application/vnd.android.package-archive", "application/octet-stream")

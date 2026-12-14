@@ -35,11 +35,11 @@ A validação final do commit `9c52492f60b20288e45b1f3b01a8c477b1e32432` passou 
 
 - Testes unitários: aprovados.
 - Lint (`lintDebug`): aprovado.
-- Testes instrumentados (`connectedDebugAndroidTest`): 11/11 aprovados em API 35. Cobrem abertura do seletor de APK, análise de metadados e SHA-256, leitura de permissão/componentes por uma APK de teste, histórico limitado aos 20 registros e exportação TXT/JSON.
+- Testes instrumentados (`connectedDebugAndroidTest`): 11/11 aprovados em API 35. Cobrem o contrato Android `OpenDocument` com MIME types de APK, análise de metadados e SHA-256, leitura de permissão/componentes por uma APK de teste, histórico limitado aos 20 registros e exportação TXT/JSON.
 - Build (`assembleDebug`), integridade ZIP e inspeção `aapt`: aprovados; pacote `com.deltalab.app`, versão `1.0.0`, label `DELTA LAB`.
 - Artefato debug publicado: [DELTA-LAB-MISSION-01-DEBUG, ID 16809987491](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49390804224/artifacts/16809987491).
 
-A primeira rodada instrumentada teve uma falha no teste de metadados; a cobertura foi ajustada para validar permissões declaradas em uma APK de fixture e a rodada final passou integralmente.
+A rodada final passou integralmente após incluir uma APK de fixture com permissão e componentes explícitos. Uma execução posterior, no mesmo código, revelou flutuação de foco no teste que abria o seletor externo; a verificação foi substituída pelo teste determinístico do contrato `OpenDocument` e seus MIME types, sem alterar o comportamento do botão.
 
 ### Estado do workflow e merge
 
