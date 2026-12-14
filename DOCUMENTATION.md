@@ -12,7 +12,7 @@ O tema escuro/claro é persistido localmente com SharedPreferences. A versão in
 
 ## CI
 
-`.github/workflows/android-ci.yml` configura Java 17, instala Android SDK Platform 36 e Build Tools 36.0.0, executa testes unitários e instrumentados em API 35, lint, compilação e verificação do APK. Publica `DELTA-LAB-MISSION-01-DEBUG` como artefato em push e pull request.
+`.github/workflows/android-ci.yml` configura Java 17, libera espaço e KVM no runner, instala Android SDK Platform 36 e Build Tools 36.0.0, executa testes unitários, sete testes instrumentados em API 35, lint, compilação e verificação do APK. Publica `DELTA-LAB-MISSION-01-DEBUG` como artefato em push e pull request. A [execução aprovada](https://github.com/eduardo0matheus0000-afk/DELTA_LAB/actions/runs/49361455880) gerou e verificou o APK.
 
 ## Versões da toolchain
 
@@ -24,5 +24,5 @@ O tema escuro/claro é persistido localmente com SharedPreferences. A versão in
 | Compose BOM | 2025.10.00 |
 | Navigation Compose | 2.9.5 |
 | Android compile/target SDK | 36 / 35 |
-| Android minimum SDK | 23 |
+| Android minimum SDK | 26 |
 | Java | 17 |
