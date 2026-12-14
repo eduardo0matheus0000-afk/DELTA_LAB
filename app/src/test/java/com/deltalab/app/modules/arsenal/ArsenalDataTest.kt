@@ -163,5 +163,10 @@ class ArsenalDataTest {
         override fun writeFavoriteWeaponIds(ids: Set<String>) {
             favorites = ids
         }
+        private var buildFavorites = emptySet<String>()
+        override fun readFavoriteBuildIds() = buildFavorites
+        override fun writeFavoriteBuildIds(ids: Set<String>) {
+            buildFavorites = ids
+        }
     }
 }

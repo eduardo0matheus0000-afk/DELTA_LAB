@@ -54,7 +54,7 @@ import java.io.IOException
 import java.text.DateFormat
 import java.util.Date
 
-private val arsenalTabs = listOf("Armas", "Acessórios", "Loadouts", "Comparar", "Recomendados")
+private val arsenalTabs = listOf("Armas", "Acessórios", "Loadouts", "Comparar", "Builds")
 
 @Composable
 fun ArsenalScreen(modifier: Modifier = Modifier) {
@@ -69,6 +69,9 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
     var loadouts by remember { mutableStateOf(emptyList<ArsenalLoadout>()) }
     var favoriteWeaponIds by remember { mutableStateOf(emptySet<String>()) }
     var selectedTab by remember { mutableStateOf(0) }
+    var favoriteBuildIds by remember { mutableStateOf(emptySet<String>()) }
+    var editingBuild by remember { mutableStateOf<RecommendedLoadout?>(null) }
+    var addingBuild by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var notice by remember { mutableStateOf<String?>(null) }
     var editingWeapon by remember { mutableStateOf<ArsenalWeapon?>(null) }
@@ -83,6 +86,7 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
             snapshot = repository.snapshot()
             loadouts = repository.loadouts()
             favoriteWeaponIds = repository.favoriteWeaponIds()
+            favoriteBuildIds = repository.favoriteBuildIds()
         } catch (exception: IOException) {
             errorMessage = exception.message ?: "Não foi possível ler os dados locais."
         }
@@ -186,22 +190,58 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
             }
             3 -> item { ComparisonTab(snapshot, loadouts) }
             else -> item {
-                RecommendationsTab(snapshot) { recommendation ->
-                    if (snapshot.weapons.any { it.id == recommendation.weaponId }) {
+                BuildsTab(
+                    snapshot = snapshot,
+                    favoriteIds = favoriteBuildIds,
+                    onAdd = { addingBuild = true },
+                    onEdit = { editingBuild = it },
+                    onToggleFavorite = { build ->
+                        storeAction {
+                            repository.setBuildFavorite(build.id, build.id !in favoriteBuildIds)
+                            favoriteBuildIds = repository.favoriteBuildIds()
+                        }
+                    },
+                    onSaveAsLoadout = { build ->
                         storeAction {
                             repository.saveLoadout(
                                 ArsenalLoadout(
-                                    name = recommendation.name,
-                                    weaponId = recommendation.weaponId,
-                                    attachmentIds = recommendation.attachmentIds,
+                                    name = build.name,
+                                    weaponId = build.weaponId,
+                                    attachmentIds = build.attachmentIds,
                                 ),
                             )
                             loadouts = repository.loadouts()
                         }
-                    }
-                }
+                    },
+                )
             }
         }
+    }
+
+    if (addingBuild || editingBuild != null) {
+        BuildEditorDialog(
+            snapshot = snapshot,
+            initial = editingBuild,
+            onDismiss = {
+                addingBuild = false
+                editingBuild = null
+            },
+            onSave = { updated ->
+                storeAction {
+                    val next = snapshot.copy(
+                        updatedAtEpochMillis = System.currentTimeMillis(),
+                        recommendations = snapshot.recommendations.filterNot { it.id == updated.id } + updated,
+                    )
+                    repository.saveSnapshot(next)
+                    snapshot = next
+                }.also {
+                    if (it) {
+                        addingBuild = false
+                        editingBuild = null
+                    }
+                }
+            },
+        )
     }
 
     editingWeapon?.let { weapon ->
@@ -568,46 +608,6 @@ private fun ComparisonTab(snapshot: ArsenalSnapshot, loadouts: List<ArsenalLoado
 }
 
 @Composable
-private fun RecommendationsTab(
-    snapshot: ArsenalSnapshot,
-    onSave: (RecommendedLoadout) -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (snapshot.recommendations.isEmpty()) {
-            EmptyDataCard(
-                "Nenhuma recomendação verificada",
-                "Recomendações só aparecem quando fornecidas por uma fonte identificada; nenhuma foi criada artificialmente.",
-            )
-        } else {
-            snapshot.recommendations.forEach { recommendation ->
-                val weapon = snapshot.weapons.firstOrNull { it.id == recommendation.weaponId }
-                val attachments = snapshot.attachments
-                    .filter { it.id in recommendation.attachmentIds }
-                    .joinToString { it.name }
-                HudCard {
-                    HudCardContent {
-                        Text(recommendation.name, style = MaterialTheme.typography.titleMedium, color = PrimaryText)
-                        Text(weapon?.name ?: "Arma não encontrada", color = MutedText)
-                        Text(attachments.ifBlank { "Acessórios não especificados" }, color = MutedText)
-                        StatusBadge(recommendation.provenance.status.label)
-                        Text(
-                            "Fonte: ${recommendation.provenance.sourceName} · ${updatedDate(recommendation.provenance.updatedAtEpochMillis)}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MutedText,
-                        )
-                        Button(
-                            onClick = { onSave(recommendation) },
-                            enabled = weapon != null,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { Text("Salvar como loadout") }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun WeaponEditorDialog(
     initial: ArsenalWeapon?,
     onDismiss: () -> Unit,
@@ -860,17 +860,18 @@ private fun ComparisonRow(label: String, first: Double?, second: Double?) {
 }
 
 @Composable
-private fun <T> EnumPicker(
+internal fun <T> EnumPicker(
     label: String,
     values: List<T>,
     selected: T?,
     text: (T) -> String,
+    emptyText: String = "Selecione",
     onSelected: (T) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     Column {
         OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
-            Text("$label: ${selected?.let(text) ?: "Selecione"}")
+            Text("$label: ${selected?.let(text) ?: emptyText}")
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             values.forEach { value ->
@@ -887,7 +888,7 @@ private fun <T> EnumPicker(
 }
 
 @Composable
-private fun EditorDialog(
+internal fun EditorDialog(
     title: String,
     onDismiss: () -> Unit,
     onSave: () -> Unit,
@@ -910,7 +911,7 @@ private fun EditorDialog(
 }
 
 @Composable
-private fun EmptyDataCard(title: String, message: String) {
+internal fun EmptyDataCard(title: String, message: String) {
     HudCard {
         HudCardContent {
             Text(title, style = MaterialTheme.typography.titleMedium, color = PrimaryText)
@@ -920,5 +921,5 @@ private fun EmptyDataCard(title: String, message: String) {
     }
 }
 
-private fun updatedDate(epochMillis: Long): String =
+internal fun updatedDate(epochMillis: Long): String =
     DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(epochMillis))

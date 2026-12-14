@@ -12,6 +12,12 @@
 - Contratos para catálogo remoto versionado e agendamento futuro; nenhuma fonte real ou dado de jogo é embutido.
 - Testes unitários e instrumentados para filtros, codecs, navegação e persistência.
 
+## Catálogo de builds (em validação)
+
+- A aba "Recomendados" do Arsenal virou "Builds": cadastro e edição, filtros por arma, modo, edição e favoritas, acessórios por categoria e indicação de compatibilidade.
+- Código só é copiável quando confirmado, com edição, versão do jogo e link da fonte. Nenhum dado de jogo é embutido.
+- Registros salvos no formato anterior continuam legíveis. Armas e acessórios ainda não têm marcação de edição.
+
 ## 1.0.0 — Missão 01
 
 - Fundação Android em Kotlin com Jetpack Compose e Material 3.
