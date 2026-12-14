@@ -1,6 +1,6 @@
 # DELTA LAB
 
-Aplicativo Android nativo independente para pesquisa e engenharia em projetos próprios ou ambientes autorizados. A Missão 01 estabelece o projeto Kotlin, identidade HUD, navegação funcional e nove destinos de módulo. Recursos ainda não implementados são identificados claramente; nenhuma análise ou resultado é simulado.
+Aplicativo Android nativo independente para pesquisa e engenharia em projetos próprios ou ambientes autorizados. O projeto usa Kotlin, Jetpack Compose, identidade HUD e nove destinos de módulo. O APK Analyzer inspeciona arquivos locais sem instalar, executar ou enviar o APK; os demais módulos ainda em desenvolvimento são identificados claramente.
 
 ## Requisitos
 

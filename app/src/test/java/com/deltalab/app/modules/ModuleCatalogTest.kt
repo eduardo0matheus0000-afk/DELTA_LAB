@@ -20,12 +20,11 @@ class ModuleCatalogTest {
     }
 
     @Test
-    fun apkAnalyzerIsPartialAndOtherModulesAreInDevelopment() {
+    fun apkAnalyzerIsAvailableAndOtherModulesAreInDevelopment() {
         assertEquals(listOf("apk-analyzer"), ModuleCatalog.modules
-            .filter { it.availability == ModuleAvailability.PARTIAL }
+            .filter { it.availability == ModuleAvailability.AVAILABLE }
             .map { it.route })
         assertEquals(7, ModuleCatalog.modules.count { it.availability == ModuleAvailability.IN_DEVELOPMENT })
-        assertEquals(0, ModuleCatalog.modules.count { it.availability == ModuleAvailability.AVAILABLE })
     }
 
     @Test

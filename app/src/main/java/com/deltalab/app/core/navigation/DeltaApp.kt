@@ -1,9 +1,5 @@
 package com.deltalab.app.core.navigation
 
-import android.content.Intent
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -28,7 +24,6 @@ import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
@@ -50,8 +45,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -70,6 +63,7 @@ import com.deltalab.app.BuildConfig
 import com.deltalab.app.modules.ModuleAvailability
 import com.deltalab.app.modules.ModuleCatalog
 import com.deltalab.app.modules.ModuleDefinition
+import com.deltalab.app.modules.ApkAnalyzerScreen
 
 private data class MainDestination(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
 
@@ -160,10 +154,14 @@ fun DeltaApp(
             }
             ModuleCatalog.modules.forEach { module ->
                 composable(module.route) {
-                    ModuleScreen(
-                        module = module,
-                        onRouteSelected = { navController.navigate(it) }
-                    )
+                    if (module.route == "apk-analyzer") {
+                        ApkAnalyzerScreen(modifier = Modifier.fillMaxSize())
+                    } else {
+                        ModuleScreen(
+                            module = module,
+                            onRouteSelected = { navController.navigate(it) }
+                        )
+                    }
                 }
             }
             composable("settings") {
@@ -272,7 +270,7 @@ private fun SystemStatusCard() {
             }
             Divider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
             StatusLine("Aplicativo", "Operacional", true)
-            StatusLine("Estado dos módulos", "1 parcial · 7 em desenvolvimento", false)
+            StatusLine("Estado dos módulos", "1 disponível · 7 em desenvolvimento", false)
             StatusLine("Desempenho do dispositivo", "Não disponível", false)
         }
     }
@@ -341,20 +339,6 @@ private fun ModuleCard(module: ModuleDefinition, onClick: () -> Unit) {
 
 @Composable
 private fun ModuleScreen(module: ModuleDefinition, onRouteSelected: (String) -> Unit) {
-    var selectedUri by remember(module.route) { mutableStateOf<Uri?>(null) }
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val apkPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) {
-            try {
-                val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
-                context.contentResolver.takePersistableUriPermission(uri, flags)
-                selectedUri = uri
-            } catch (securityException: SecurityException) {
-                selectedUri = uri
-            }
-        }
-    }
-
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -370,41 +354,20 @@ private fun ModuleScreen(module: ModuleDefinition, onRouteSelected: (String) -> 
                 }
             }
         }
-        if (module.route == "apk-analyzer") {
-            item {
-                FilledTonalButton(
-                    onClick = { apkPicker.launch(arrayOf("application/vnd.android.package-archive", "application/octet-stream")) },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Icon(Icons.Default.Download, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text("Selecionar arquivo APK")
-                }
-            }
-            item {
-                InfoPanel(
-                    title = if (selectedUri == null) "Nenhum APK selecionado" else "Arquivo selecionado",
-                    body = selectedUri?.lastPathSegment ?: "A seleção abre o seletor de arquivos do Android. A análise avançada de pacote será implementada na Missão 02."
-                )
-            }
-            item { InfoPanel("Histórico de análises", "Nenhuma análise registrada.") }
-            item { InfoPanel("Resultados", "Informações de pacote e versão aparecerão após a implementação do analisador.") }
-        } else {
-            item {
-                InfoPanel(
-                    title = "Módulo em desenvolvimento",
-                    body = "Esta área apresenta a estrutura planejada. As funções de simulação e análise ainda não estão implementadas."
-                )
-            }
-            items(module.sections) { section ->
-                InfoPanel(section, "Preparado para integração nas próximas missões.")
-            }
-            if (module.route == "esp-lab") {
-                item { InfoPanel("Uso autorizado", "Demonstrações e funcionalidades futuras destinam-se somente a ambientes próprios ou autorizados.") }
-            }
-            if (module.route == "weapon-lab") {
-                item { InfoPanel("Fontes de dados", "Dados confirmados, estimados e inseridos manualmente serão identificados separadamente. Nenhum atributo real de arma é apresentado nesta versão.") }
-            }
+        item {
+            InfoPanel(
+                title = "Módulo em desenvolvimento",
+                body = "Esta área apresenta a estrutura planejada. As funções de simulação e análise ainda não estão implementadas."
+            )
+        }
+        items(module.sections) { section ->
+            InfoPanel(section, "Preparado para integração nas próximas missões.")
+        }
+        if (module.route == "esp-lab") {
+            item { InfoPanel("Uso autorizado", "Demonstrações e funcionalidades futuras destinam-se somente a ambientes próprios ou autorizados.") }
+        }
+        if (module.route == "weapon-lab") {
+            item { InfoPanel("Fontes de dados", "Dados confirmados, estimados e inseridos manualmente serão identificados separadamente. Nenhum atributo real de arma é apresentado nesta versão.") }
         }
         item {
             FilledTonalButton(onClick = { onRouteSelected("settings") }, modifier = Modifier.fillMaxWidth()) {

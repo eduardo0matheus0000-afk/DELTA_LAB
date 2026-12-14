@@ -1,5 +1,10 @@
 # Changelog
 
+## Próxima atualização
+
+- Implementado APK Analyzer local: leitura de metadados e componentes, SHA-256 do APK e certificados, histórico dos últimos 20 resultados e exportação TXT/JSON.
+- A inspeção usa o seletor nativo; nenhum APK é instalado, executado ou enviado.
+
 ## 1.0.0 — Missão 01
 
 - Fundação Android em Kotlin com Jetpack Compose e Material 3.

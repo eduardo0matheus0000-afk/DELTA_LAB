@@ -8,6 +8,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.deltalab.app.modules.apkanalyzer.ApkAnalysisHistory
+import com.deltalab.app.modules.apkanalyzer.ApkAnalysisResult
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -26,15 +29,13 @@ class NavigationAndComponentsTest {
     }
 
     @Test
-    fun splashOpensDashboardAndModuleShowsHonestDevelopmentState() {
+    fun splashOpensDashboardAndApkAnalyzerOpensLocalFilePicker() {
         composeRule.onNodeWithText("INICIAR MISSÃO").assertIsDisplayed().performClick()
         composeRule.onNodeWithText("Painel de operações").assertIsDisplayed()
         composeRule.onNodeWithText("APK Analyzer").assertIsDisplayed().performClick()
-        composeRule.onNodeWithText("Este módulo ainda não está implementado.").assertIsDisplayed()
-        composeRule.onNodeWithText(
-            "Nenhuma análise ou resultado é produzido nesta versão. " +
-                "A integração será adicionada quando os recursos do módulo estiverem prontos.",
-        ).assertIsDisplayed()
+        composeRule.onNodeWithText("Selecionar arquivo APK").assertIsDisplayed()
+        composeRule.onNodeWithText("O APK não é instalado, executado nem enviado. A análise lê o arquivo selecionado neste dispositivo.")
+            .assertIsDisplayed()
     }
 
     @Test
@@ -53,5 +54,37 @@ class NavigationAndComponentsTest {
         composeRule.onNodeWithText("INICIAR MISSÃO").performClick()
         composeRule.onNodeWithText("Ajustes").performClick()
         composeRule.onNodeWithContentDescription("Tema escuro").assertIsOn().performClick().assertIsOff()
+    }
+
+    @Test
+    fun apkAnalysisHistoryPersistsAndKeepsTheNewestTwentyEntries() {
+        val preferences = composeRule.activity.getSharedPreferences("apk_history_test", 0)
+        preferences.edit().clear().commit()
+        val history = ApkAnalysisHistory(preferences)
+
+        repeat(22) { index ->
+            history.record(
+                ApkAnalysisResult(
+                    fileName = "sample-$index.apk",
+                    fileSizeBytes = 100,
+                    applicationName = "Sample",
+                    packageName = "com.example.sample",
+                    versionName = "1.0",
+                    versionCode = 1,
+                    minSdkVersion = 26,
+                    targetSdkVersion = 35,
+                    requestedPermissions = emptyList(),
+                    components = emptyList(),
+                    signingCertificateSha256 = emptyList(),
+                    apkSha256 = "hash-$index",
+                    analyzedAtEpochMillis = index.toLong(),
+                ),
+            )
+        }
+
+        val loaded = ApkAnalysisHistory(preferences).load()
+        assertEquals(20, loaded.size)
+        assertEquals("sample-21.apk", loaded.first().fileName)
+        assertEquals("sample-2.apk", loaded.last().fileName)
     }
 }

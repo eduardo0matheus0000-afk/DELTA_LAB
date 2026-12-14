@@ -4,7 +4,7 @@
 
 Aplicativo Android nativo em Kotlin, Jetpack Compose e Material 3. A navegação dá acesso ao Splash, Dashboard, APK Analyzer, Game Engineering, Aim Lab, ESP Lab, Memory Lab, Combat Lab, Weapon Lab, Research Center, Configurações e Sobre.
 
-Os nove destinos de módulo estão definidos por contratos com IDs estáveis. APK Analyzer e os seis laboratórios de engenharia exibem que ainda estão em desenvolvimento; Research Center tem um estado de estruturação explícito, e Configurações oferece a preferência de tema escuro/claro. Nenhuma análise ou resultado é simulado nesta versão.
+Os nove destinos de módulo estão definidos por contratos com IDs estáveis. O APK Analyzer seleciona APKs pelo seletor nativo e extrai nome, package, versão, SDKs, permissões, Activities, Services, Receivers, Providers, estado de exportação e hashes SHA-256 localmente; mantém os últimos 20 registros e exporta relatórios TXT/JSON. O arquivo não é instalado, executado ou enviado. Os seis laboratórios de engenharia permanecem em desenvolvimento; Research Center tem um estado de estruturação explícito, e Configurações oferece a preferência de tema escuro/claro.
 
 ## Configurações e privacidade
 

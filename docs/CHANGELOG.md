@@ -1,5 +1,11 @@
 # Histórico
 
+## APK Analyzer
+
+- Adicionada análise local de APKs com metadados, permissões, componentes, hashes e certificados.
+- Adicionados histórico local limitado aos últimos 20 resultados e exportação TXT/JSON.
+- Arquivos não são instalados, executados nem enviados.
+
 ## Missão 01 — Fundação Android
 
 - Projeto nativo Kotlin com Jetpack Compose, Material 3, Navigation Compose e Gradle Wrapper.

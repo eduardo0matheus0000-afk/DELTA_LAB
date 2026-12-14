@@ -34,7 +34,7 @@ object ModuleCatalog {
             title = "APK Analyzer",
             subtitle = "Pacotes e metadados",
             icon = Icons.Default.Security,
-            availability = ModuleAvailability.PARTIAL,
+            availability = ModuleAvailability.AVAILABLE,
             sections = listOf("Importar APK", "Histórico de análises", "Resultados")
         ),
         ModuleDefinition(

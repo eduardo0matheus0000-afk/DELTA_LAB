@@ -43,7 +43,11 @@ class DeltaNavigationTest {
                 .performScrollToNode(hasText(module))
             composeRule.onNodeWithText(module).performClick()
             composeRule.onAllNodesWithText(module).onLast().assertIsDisplayed()
-            composeRule.onNodeWithText("Este módulo ainda não está implementado.").assertIsDisplayed()
+            if (module == "APK Analyzer") {
+                composeRule.onNodeWithText("Selecionar arquivo APK").assertIsDisplayed()
+            } else {
+                composeRule.onNodeWithText("Este módulo ainda não está implementado.").assertIsDisplayed()
+            }
             composeRule.onNodeWithContentDescription("Voltar").performClick()
         }
     }

@@ -37,6 +37,7 @@ import com.deltalab.app.screens.DashboardScreen
 import com.deltalab.app.screens.ResearchScreen
 import com.deltalab.app.screens.SettingsScreen
 import com.deltalab.app.screens.SplashScreen
+import com.deltalab.app.modules.ApkAnalyzerScreen
 
 object Destinations {
     const val Splash = "splash"
@@ -178,6 +179,8 @@ fun DeltaLabApp(
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.onBackground,
                     )
+                } else if (feature.id == "apk-analyzer") {
+                    ApkAnalyzerScreen(modifier = Modifier.fillMaxSize())
                 } else {
                     FeatureDetailScreen(feature, modifier = Modifier.fillMaxSize())
                 }

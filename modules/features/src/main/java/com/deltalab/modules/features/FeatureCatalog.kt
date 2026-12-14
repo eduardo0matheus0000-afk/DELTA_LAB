@@ -30,9 +30,9 @@ object FeatureCatalog {
         FeatureDefinition(
             id = "apk-analyzer",
             title = "APK Analyzer",
-            summary = "Inspeção de pacotes locais, com escopo e permissões explícitos.",
+            summary = "Inspecione APKs localmente e exporte relatórios técnicos.",
             icon = Icons.Outlined.Security,
-            status = ModuleStatus.IN_DEVELOPMENT,
+            status = ModuleStatus.AVAILABLE,
         ),
         FeatureDefinition(
             id = "game-engineering",
