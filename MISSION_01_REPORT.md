@@ -15,7 +15,13 @@ Projeto Android nativo iniciado em repositório vazio, com Kotlin, Compose, Mate
 
 ## Validação
 
-Preencher após executar `./gradlew testDebugUnitTest lintDebug assembleDebug` em um ambiente com JDK 17 e Android SDK Platform 35. Não marcar testes ou compilação como aprovados sem resultado real.
+O Gradle Wrapper e o JDK 17 foram preparados e validados; o ambiente local não oferece a plataforma Android 35 necessária ao AGP/Compose.
+
+O GitHub Actions iniciou em `push` e `pull_request`, mas os jobs falharam antes da compilação porque `android-actions/setup-android@v3` não conseguiu concluir `sdkmanager tools`. A etapa redundante foi removida, pois runners hospedados já fornecem Android SDK.
+
+O run seguinte ficou em `action_required` com duração de `0s`, indicando aprovação ou revisão de políticas de GitHub Actions para o repositório privado antes da execução.
+
+Portanto, nesta sessão não há um APK local nem artefato confirmado, e testes/build não devem ser tratados como aprovados até um run autorizado concluir `testDebugUnitTest`, `lintDebug` e `assembleDebug` com sucesso.
 
 ## Próximas missões
 
