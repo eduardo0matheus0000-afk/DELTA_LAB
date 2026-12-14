@@ -52,7 +52,10 @@ jobs:
           arch: x86_64
           target: google_apis
           profile: pixel_2
-          disk-size: 4G
+          pre-emulator-launch-script: |
+            config="$ANDROID_AVD_HOME/test.avd/config.ini"
+            sed -i '/^disk.dataPartition.size=/d' "$config"
+            printf '%s\n' 'disk.dataPartition.size=4096M' >> "$config"
           script: ./gradlew connectedDebugAndroidTest
 
       - name: Assemble debug APK
