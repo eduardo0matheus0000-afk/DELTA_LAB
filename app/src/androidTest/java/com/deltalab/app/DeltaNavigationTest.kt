@@ -1,15 +1,17 @@
 package com.deltalab.app
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertFalse
 import org.junit.Before
@@ -37,7 +39,9 @@ class DeltaNavigationTest {
             "APK Analyzer", "Game Engineering", "Aim Lab", "ESP Lab",
             "Memory Lab", "Combat Lab", "Weapon Lab"
         ).forEach { module ->
-            composeRule.onNodeWithText(module).performScrollTo().performClick()
+            composeRule.onNodeWithTag("dashboard_feature_grid")
+                .performScrollToNode(hasText(module))
+            composeRule.onNodeWithText(module).performClick()
             composeRule.onAllNodesWithText(module).onLast().assertIsDisplayed()
             composeRule.onNodeWithText("Este módulo ainda não está implementado.").assertIsDisplayed()
             composeRule.onNodeWithContentDescription("Voltar").performClick()
