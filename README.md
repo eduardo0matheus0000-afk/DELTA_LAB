@@ -6,7 +6,7 @@ Aplicativo Android nativo independente para pesquisa e engenharia em projetos pr
 
 - Android Studio compatível com Android Gradle Plugin 8.13.2
 - JDK 17
-- Android SDK Platform 35 e Build Tools instalados pelo SDK Manager
+- Android SDK Platform 36 e Build Tools 36.0.0 instalados pelo SDK Manager
 
 ## Compilar e instalar
 

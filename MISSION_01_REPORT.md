@@ -14,6 +14,6 @@ Projeto Android nativo em Kotlin com Jetpack Compose, Material 3, Navigation Com
 
 ## Validação
 
-O ambiente local não possui Android SDK e não consegue resolver `dl.google.com`; a execução local de Gradle não conseguiu resolver o Android Gradle Plugin e não constitui build/teste aprovado. A execução anterior do GitHub Actions falhou em `checkDebugAarMetadata` porque `android.useAndroidX` não estava habilitado; esta revisão adiciona a propriedade e instala explicitamente a plataforma e Build Tools no workflow.
+O ambiente local não possui Android SDK e não consegue resolver `dl.google.com`; a execução local de Gradle não conseguiu resolver o Android Gradle Plugin e não constitui build/teste aprovado. As execuções anteriores do GitHub Actions identificaram `android.useAndroidX` ausente, SDK Manager não instalado no PATH e a dependência Activity 1.11.0 exigindo compileSdk 36. Essas causas foram corrigidas no Gradle e no workflow; a validação atual ainda aguarda CI.
 
 Status do build, testes e publicação do APK: aguarda a nova execução de CI. Nenhum APK ou artefato é declarado disponível até o workflow concluir com sucesso.

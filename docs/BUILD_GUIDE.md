@@ -3,7 +3,7 @@
 ## Requisitos
 
 - JDK 17
-- Android SDK Platform 35 e Build Tools 35.0.0
+- Android SDK Platform 36 e Build Tools 36.0.0
 - Gradle Wrapper incluído neste repositório
 
 ## Comandos

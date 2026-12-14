@@ -33,7 +33,7 @@ jobs:
       - name: Install Android SDK platforms and emulator
         run: |
           sdkmanager --licenses < <(yes) > /dev/null
-          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" \
+          sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" \
             "emulator" "system-images;android-35;google_apis;x86_64"
 
       - name: Set up Gradle
@@ -61,7 +61,7 @@ jobs:
         run: |
           test -s app/build/outputs/apk/debug/app-debug.apk
           unzip -tq app/build/outputs/apk/debug/app-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging \
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging \
             app/build/outputs/apk/debug/app-debug.apk | grep -E "package: name=|application-label:"
 
       - name: Publish debug APK
