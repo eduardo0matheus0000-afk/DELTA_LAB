@@ -1,5 +1,8 @@
 package com.deltalab.app
 
+import android.app.Activity
+import android.app.Instrumentation
+import android.content.Intent
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -7,6 +10,10 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.test.espresso.intent.Intents
+import androidx.test.espresso.intent.matcher.IntentMatchers.hasAction
+import androidx.test.espresso.intent.Intents.intended
+import androidx.test.espresso.intent.Intents.intending
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.deltalab.app.modules.apkanalyzer.ApkAnalysisHistory
 import com.deltalab.app.modules.apkanalyzer.ApkAnalysisResult
@@ -36,6 +43,24 @@ class NavigationAndComponentsTest {
         composeRule.onNodeWithText("Selecionar arquivo APK").assertIsDisplayed()
         composeRule.onNodeWithText("O APK não é instalado, executado nem enviado. A análise lê o arquivo selecionado neste dispositivo.")
             .assertIsDisplayed()
+    }
+
+    @Test
+    fun apkSelectionLaunchesTheAndroidDocumentPicker() {
+        Intents.init()
+        try {
+            intending(hasAction(Intent.ACTION_OPEN_DOCUMENT)).respondWith(
+                Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null),
+            )
+
+            composeRule.onNodeWithText("INICIAR MISSÃO").performClick()
+            composeRule.onNodeWithText("APK Analyzer").performClick()
+            composeRule.onNodeWithText("Selecionar arquivo APK").performClick()
+
+            intended(hasAction(Intent.ACTION_OPEN_DOCUMENT))
+        } finally {
+            Intents.release()
+        }
     }
 
     @Test
