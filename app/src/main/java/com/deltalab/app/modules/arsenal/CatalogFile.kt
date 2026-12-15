@@ -40,7 +40,9 @@ object CatalogFile {
                         )
                     }
                     "B" -> {
-                        require(f.size == 9 && f[2] in weapons)
+                        require(f.size in 9..10 && f[2] in weapons)
+                        // O arquivo pode aposentar um código, mas nunca confirmá-lo.
+                        require(f.size == 9 || f[9] == DataStatus.OUTDATED.name)
                         val source = requireNotNull(sources[f[7]])
                         val parts = f[8].split('|').filter(String::isNotBlank).map { entry ->
                             val (slot, name) = entry.split(':', limit = 2)
@@ -55,7 +57,7 @@ object CatalogFile {
                             name = f[3],
                             weaponId = f[2],
                             attachmentIds = parts.toSet(),
-                            provenance = source,
+                            provenance = if (f.size == 10) source.copy(status = DataStatus.OUTDATED) else source,
                             modes = f[4].split(',').filter(String::isNotBlank).map(GameMode::valueOf).toSet(),
                             edition = GameEdition.valueOf(f[5]),
                             buildCode = f[6],

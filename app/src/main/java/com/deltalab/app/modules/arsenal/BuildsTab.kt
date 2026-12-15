@@ -37,12 +37,13 @@ import com.deltalab.core.designsystem.StatusBadge
 internal fun BuildsTab(
     snapshot: ArsenalSnapshot,
     favoriteIds: Set<String>,
+    initialWeaponId: String?,
     onAdd: () -> Unit,
     onEdit: (RecommendedLoadout) -> Unit,
     onToggleFavorite: (RecommendedLoadout) -> Unit,
     onSaveAsLoadout: (RecommendedLoadout) -> Unit,
 ) {
-    var filter by remember { mutableStateOf(BuildFilter()) }
+    var filter by remember(initialWeaponId) { mutableStateOf(BuildFilter(weaponId = initialWeaponId)) }
     val clipboard = LocalClipboardManager.current
     val builds = BuildCatalog.filter(snapshot, filter, favoriteIds)
         .sortedByDescending { it.provenance.updatedAtEpochMillis }

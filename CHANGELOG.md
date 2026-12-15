@@ -19,6 +19,7 @@
 - Seis builds Garena de Guerra incluídas automaticamente, com fonte, marcadas como não confirmadas e copiáveis para teste.
 - Sete listas de acessórios de referência (edição não informada, não confirmadas), separadas dos códigos.
 - Catálogo atualizável pela internet (permissão INTERNET, somente download) e ampliado com códigos e acessórios da S12 de edição não informada.
+- A aba Armas virou uma grade de cards com o código em destaque e botão de copiar; tocar no card abre as builds da arma.
 - Registros salvos no formato anterior continuam legíveis. Armas e acessórios ainda não têm marcação de edição.
 
 ## 1.0.0 — Missão 01

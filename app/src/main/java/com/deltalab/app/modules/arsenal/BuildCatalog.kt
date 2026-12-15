@@ -46,6 +46,19 @@ object BuildCatalog {
         }
     }
 
+    /** Código em destaque no card: confirmado, depois Garena, depois o mais recente. */
+    fun bestCode(weaponId: String, snapshot: ArsenalSnapshot): RecommendedLoadout? =
+        snapshot.recommendations
+            .filter {
+                it.weaponId == weaponId && it.buildCode.isNotBlank() &&
+                    it.provenance.status != DataStatus.OUTDATED
+            }
+            .maxWithOrNull(
+                compareBy<RecommendedLoadout> { hasConfirmedCode(it) }
+                    .thenBy { it.edition == GameEdition.GARENA_MOBILE }
+                    .thenBy { it.provenance.updatedAtEpochMillis },
+            )
+
     fun compatibility(build: RecommendedLoadout, snapshot: ArsenalSnapshot): BuildCompatibility {
         if (snapshot.weapons.none { it.id == build.weaponId }) return BuildCompatibility.INCOMPATIBLE
         val byId = snapshot.attachments.associateBy { it.id }

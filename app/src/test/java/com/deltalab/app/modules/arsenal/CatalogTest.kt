@@ -31,6 +31,35 @@ class CatalogTest {
     }
 
     @Test
+    fun highlightedCodePrefersGarenaAndSkipsRetiredOnes() {
+        val weaponId = "bundled-weapon-m4a1"
+        val best = BuildCatalog.bestCode(weaponId, bundled)
+        assertEquals(GameEdition.GARENA_MOBILE, best?.edition)
+
+        val retired = bundled.copy(
+            recommendations = bundled.recommendations.map {
+                if (it.id == best?.id) {
+                    it.copy(provenance = it.provenance.copy(status = DataStatus.OUTDATED))
+                } else {
+                    it
+                }
+            },
+        )
+        assertTrue(BuildCatalog.bestCode(weaponId, retired)?.id != best?.id)
+    }
+
+    @Test
+    fun fileCanRetireACodeButNeverConfirmIt() {
+        val base = "V\t3\nS\ts\tFonte\thttps://example.test\t2026-12-15\nW\tw\tArma\tOTHER\ts\n" +
+            "B\tb\tw\tBuild\tWARFARE\tUNKNOWN\tX\ts\t"
+
+        val retired = CatalogFile.parse(base + "\tOUTDATED").recommendations.single()
+
+        assertEquals(DataStatus.OUTDATED, retired.provenance.status)
+        assertThrows(IOException::class.java) { CatalogFile.parse(base + "\tCONFIRMED") }
+    }
+
+    @Test
     fun invalidFilesAreRejected() {
         assertThrows(IOException::class.java) { CatalogFile.parse("") }
         assertThrows(IOException::class.java) { CatalogFile.parse("<html>404</html>") }

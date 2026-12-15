@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
@@ -23,7 +21,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -74,6 +71,7 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
     var loadouts by remember { mutableStateOf(emptyList<ArsenalLoadout>()) }
     var favoriteWeaponIds by remember { mutableStateOf(emptySet<String>()) }
     var selectedTab by remember { mutableStateOf(0) }
+    var buildsWeaponId by remember { mutableStateOf<String?>(null) }
     var favoriteBuildIds by remember { mutableStateOf(emptySet<String>()) }
     var editingBuild by remember { mutableStateOf<RecommendedLoadout?>(null) }
     var addingBuild by remember { mutableStateOf(false) }
@@ -158,7 +156,10 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
                 arsenalTabs.forEachIndexed { index, label ->
                     Tab(
                         selected = selectedTab == index,
-                        onClick = { selectedTab = index },
+                        onClick = {
+                            buildsWeaponId = null
+                            selectedTab = index
+                        },
                         text = { Text(label, maxLines = 1) },
                     )
                 }
@@ -178,6 +179,10 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
                     favoriteIds = favoriteWeaponIds,
                     onAdd = { addingWeapon = true },
                     onEdit = { editingWeapon = it },
+                    onShowBuilds = { weapon ->
+                        buildsWeaponId = weapon.id
+                        selectedTab = arsenalTabs.lastIndex
+                    },
                     onToggleFavorite = { weapon ->
                         storeAction {
                             repository.setWeaponFavorite(weapon.id, weapon.id !in favoriteWeaponIds)
@@ -217,6 +222,7 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
             else -> item {
                 BuildsTab(
                     snapshot = snapshot,
+                    initialWeaponId = buildsWeaponId,
                     favoriteIds = favoriteBuildIds,
                     onAdd = { addingBuild = true },
                     onEdit = { editingBuild = it },
@@ -360,112 +366,6 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
                 }.also { if (it) editingLoadout = null }
             },
         )
-    }
-}
-
-@Composable
-private fun WeaponsTab(
-    snapshot: ArsenalSnapshot,
-    favoriteIds: Set<String>,
-    onAdd: () -> Unit,
-    onEdit: (ArsenalWeapon) -> Unit,
-    onToggleFavorite: (ArsenalWeapon) -> Unit,
-) {
-    var query by remember { mutableStateOf("") }
-    var selectedCategory by remember { mutableStateOf<WeaponCategory?>(null) }
-    var favoritesOnly by remember { mutableStateOf(false) }
-    var details by remember { mutableStateOf<ArsenalWeapon?>(null) }
-    val weapons = ArsenalCatalog.filter(
-        snapshot.weapons,
-        query,
-        selectedCategory,
-        favoritesOnly,
-        favoriteIds,
-    )
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = onAdd, modifier = Modifier.weight(1f)) { Text("Adicionar arma") }
-            FilterChip(
-                selected = favoritesOnly,
-                onClick = { favoritesOnly = !favoritesOnly },
-                label = { Text("Favoritos") },
-            )
-        }
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text("Pesquisar armas") },
-            singleLine = true,
-        )
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            item {
-                FilterChip(
-                    selected = selectedCategory == null,
-                    onClick = { selectedCategory = null },
-                    label = { Text("Todas") },
-                )
-            }
-            items(WeaponCategory.entries) { category ->
-                FilterChip(
-                    selected = selectedCategory == category,
-                    onClick = {
-                        selectedCategory = if (selectedCategory == category) null else category
-                    },
-                    label = { Text(category.label) },
-                )
-            }
-        }
-        if (weapons.isEmpty()) {
-            EmptyDataCard(
-                title = "Nenhuma arma cadastrada",
-                message = "Adicione registros com fonte e status identificados. O catálogo não inclui dados de jogo inventados.",
-            )
-        } else {
-            weapons.forEach { weapon ->
-                HudCard(onClick = { details = weapon }) {
-                    HudCardContent {
-                        Row {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(weapon.name, style = MaterialTheme.typography.titleMedium, color = PrimaryText)
-                                Text(weapon.category.label, color = MutedText)
-                                StatusBadge(weapon.provenance.status.label)
-                            }
-                            IconButton(
-                                onClick = { onToggleFavorite(weapon) },
-                                modifier = Modifier.semantics {
-                                    contentDescription = if (weapon.id in favoriteIds) {
-                                        "Remover ${weapon.name} dos favoritos"
-                                    } else {
-                                        "Adicionar ${weapon.name} aos favoritos"
-                                    }
-                                },
-                            ) {
-                                Icon(
-                                    imageVector = if (weapon.id in favoriteIds) {
-                                        Icons.Outlined.Favorite
-                                    } else {
-                                        Icons.Outlined.FavoriteBorder
-                                    },
-                                    contentDescription = null,
-                                )
-                            }
-                            IconButton(
-                                onClick = { onEdit(weapon) },
-                                modifier = Modifier.semantics {
-                                    contentDescription = "Editar ${weapon.name}"
-                                },
-                            ) {
-                                Icon(Icons.Outlined.Edit, contentDescription = null)
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    details?.let { weapon ->
-        WeaponDetailsDialog(weapon = weapon, onDismiss = { details = null })
     }
 }
 
@@ -841,7 +741,7 @@ private fun LoadoutEditorDialog(
 }
 
 @Composable
-private fun WeaponDetailsDialog(weapon: ArsenalWeapon, onDismiss: () -> Unit) {
+internal fun WeaponDetailsDialog(weapon: ArsenalWeapon, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(weapon.name) },
