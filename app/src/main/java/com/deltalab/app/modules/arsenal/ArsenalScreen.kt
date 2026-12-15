@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
@@ -23,7 +21,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -53,8 +51,9 @@ import com.deltalab.core.designsystem.StatusBadge
 import java.io.IOException
 import java.text.DateFormat
 import java.util.Date
+import kotlinx.coroutines.launch
 
-private val arsenalTabs = listOf("Armas", "Acessórios", "Loadouts", "Comparar", "Recomendados")
+private val arsenalTabs = listOf("Armas", "Acessórios", "Loadouts", "Comparar", "Builds")
 
 @Composable
 fun ArsenalScreen(modifier: Modifier = Modifier) {
@@ -64,11 +63,18 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
             context.getSharedPreferences("delta_lab_arsenal", Context.MODE_PRIVATE),
         )
     }
-    val repository = remember(store) { ArsenalRepository(store, store) }
+    val repository = remember(store) { ArsenalRepository(store, store, GitHubCatalogSource()) }
+    val scope = rememberCoroutineScope()
+    var syncStatus by remember { mutableStateOf("atualização ainda não verificada") }
+    var syncing by remember { mutableStateOf(false) }
     var snapshot by remember { mutableStateOf(ArsenalSnapshot()) }
     var loadouts by remember { mutableStateOf(emptyList<ArsenalLoadout>()) }
     var favoriteWeaponIds by remember { mutableStateOf(emptySet<String>()) }
     var selectedTab by remember { mutableStateOf(0) }
+    var buildsWeaponId by remember { mutableStateOf<String?>(null) }
+    var favoriteBuildIds by remember { mutableStateOf(emptySet<String>()) }
+    var editingBuild by remember { mutableStateOf<RecommendedLoadout?>(null) }
+    var addingBuild by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var notice by remember { mutableStateOf<String?>(null) }
     var editingWeapon by remember { mutableStateOf<ArsenalWeapon?>(null) }
@@ -78,14 +84,32 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
     var addingAttachment by remember { mutableStateOf(false) }
     var addingLoadout by remember { mutableStateOf(false) }
 
+    suspend fun syncCatalog() {
+        if (syncing) return
+        syncing = true
+        syncStatus = "verificando atualizações…"
+        syncStatus = try {
+            snapshot = repository.refreshFromRemote()
+            "atualizado pela internet"
+        } catch (exception: IOException) {
+            "sem atualização: ${exception.message ?: "falha de conexão"}"
+        } finally {
+            syncing = false
+        }
+    }
+
     LaunchedEffect(repository) {
         try {
-            snapshot = repository.snapshot()
+            val bundled = context.assets.open("catalog.tsv").bufferedReader().use { it.readText() }
+            snapshot = repository.applyBundled(CatalogFile.parse(bundled))
             loadouts = repository.loadouts()
             favoriteWeaponIds = repository.favoriteWeaponIds()
+            favoriteBuildIds = repository.favoriteBuildIds()
         } catch (exception: IOException) {
             errorMessage = exception.message ?: "Não foi possível ler os dados locais."
+            return@LaunchedEffect
         }
+        syncCatalog()
     }
 
     fun storeAction(action: () -> Unit): Boolean {
@@ -119,17 +143,23 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
             Text(
                 "Catálogo v${snapshot.version} · ${snapshot.sourceName}" +
                     (snapshot.updatedAtEpochMillis?.let { " · ${updatedDate(it)}" } ?: "") +
-                    " · sincronização remota não configurada",
+                    " · $syncStatus",
                 style = MaterialTheme.typography.labelSmall,
                 color = MutedText,
             )
+            TextButton(onClick = { scope.launch { syncCatalog() } }, enabled = !syncing) {
+                Text("Atualizar catálogo")
+            }
         }
         item {
             ScrollableTabRow(selectedTabIndex = selectedTab, edgePadding = 0.dp) {
                 arsenalTabs.forEachIndexed { index, label ->
                     Tab(
                         selected = selectedTab == index,
-                        onClick = { selectedTab = index },
+                        onClick = {
+                            buildsWeaponId = null
+                            selectedTab = index
+                        },
                         text = { Text(label, maxLines = 1) },
                     )
                 }
@@ -149,6 +179,10 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
                     favoriteIds = favoriteWeaponIds,
                     onAdd = { addingWeapon = true },
                     onEdit = { editingWeapon = it },
+                    onShowBuilds = { weapon ->
+                        buildsWeaponId = weapon.id
+                        selectedTab = arsenalTabs.lastIndex
+                    },
                     onToggleFavorite = { weapon ->
                         storeAction {
                             repository.setWeaponFavorite(weapon.id, weapon.id !in favoriteWeaponIds)
@@ -186,22 +220,59 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
             }
             3 -> item { ComparisonTab(snapshot, loadouts) }
             else -> item {
-                RecommendationsTab(snapshot) { recommendation ->
-                    if (snapshot.weapons.any { it.id == recommendation.weaponId }) {
+                BuildsTab(
+                    snapshot = snapshot,
+                    initialWeaponId = buildsWeaponId,
+                    favoriteIds = favoriteBuildIds,
+                    onAdd = { addingBuild = true },
+                    onEdit = { editingBuild = it },
+                    onToggleFavorite = { build ->
+                        storeAction {
+                            repository.setBuildFavorite(build.id, build.id !in favoriteBuildIds)
+                            favoriteBuildIds = repository.favoriteBuildIds()
+                        }
+                    },
+                    onSaveAsLoadout = { build ->
                         storeAction {
                             repository.saveLoadout(
                                 ArsenalLoadout(
-                                    name = recommendation.name,
-                                    weaponId = recommendation.weaponId,
-                                    attachmentIds = recommendation.attachmentIds,
+                                    name = build.name,
+                                    weaponId = build.weaponId,
+                                    attachmentIds = build.attachmentIds,
                                 ),
                             )
                             loadouts = repository.loadouts()
                         }
-                    }
-                }
+                    },
+                )
             }
         }
+    }
+
+    if (addingBuild || editingBuild != null) {
+        BuildEditorDialog(
+            snapshot = snapshot,
+            initial = editingBuild,
+            onDismiss = {
+                addingBuild = false
+                editingBuild = null
+            },
+            onSave = { updated ->
+                storeAction {
+                    val next = snapshot.copy(
+                        updatedAtEpochMillis = System.currentTimeMillis(),
+                        recommendations = snapshot.recommendations.filterNot { it.id == updated.id } + updated,
+                    )
+                    repository.saveSnapshot(next)
+                    snapshot = next
+                }.also {
+                    if (it) {
+                        addingBuild = false
+                        editingBuild = null
+                    }
+                }
+            },
+        )
     }
 
     editingWeapon?.let { weapon ->
@@ -295,112 +366,6 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
                 }.also { if (it) editingLoadout = null }
             },
         )
-    }
-}
-
-@Composable
-private fun WeaponsTab(
-    snapshot: ArsenalSnapshot,
-    favoriteIds: Set<String>,
-    onAdd: () -> Unit,
-    onEdit: (ArsenalWeapon) -> Unit,
-    onToggleFavorite: (ArsenalWeapon) -> Unit,
-) {
-    var query by remember { mutableStateOf("") }
-    var selectedCategory by remember { mutableStateOf<WeaponCategory?>(null) }
-    var favoritesOnly by remember { mutableStateOf(false) }
-    var details by remember { mutableStateOf<ArsenalWeapon?>(null) }
-    val weapons = ArsenalCatalog.filter(
-        snapshot.weapons,
-        query,
-        selectedCategory,
-        favoritesOnly,
-        favoriteIds,
-    )
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = onAdd, modifier = Modifier.weight(1f)) { Text("Adicionar arma") }
-            FilterChip(
-                selected = favoritesOnly,
-                onClick = { favoritesOnly = !favoritesOnly },
-                label = { Text("Favoritos") },
-            )
-        }
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text("Pesquisar armas") },
-            singleLine = true,
-        )
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            item {
-                FilterChip(
-                    selected = selectedCategory == null,
-                    onClick = { selectedCategory = null },
-                    label = { Text("Todas") },
-                )
-            }
-            items(WeaponCategory.entries) { category ->
-                FilterChip(
-                    selected = selectedCategory == category,
-                    onClick = {
-                        selectedCategory = if (selectedCategory == category) null else category
-                    },
-                    label = { Text(category.label) },
-                )
-            }
-        }
-        if (weapons.isEmpty()) {
-            EmptyDataCard(
-                title = "Nenhuma arma cadastrada",
-                message = "Adicione registros com fonte e status identificados. O catálogo não inclui dados de jogo inventados.",
-            )
-        } else {
-            weapons.forEach { weapon ->
-                HudCard(onClick = { details = weapon }) {
-                    HudCardContent {
-                        Row {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(weapon.name, style = MaterialTheme.typography.titleMedium, color = PrimaryText)
-                                Text(weapon.category.label, color = MutedText)
-                                StatusBadge(weapon.provenance.status.label)
-                            }
-                            IconButton(
-                                onClick = { onToggleFavorite(weapon) },
-                                modifier = Modifier.semantics {
-                                    contentDescription = if (weapon.id in favoriteIds) {
-                                        "Remover ${weapon.name} dos favoritos"
-                                    } else {
-                                        "Adicionar ${weapon.name} aos favoritos"
-                                    }
-                                },
-                            ) {
-                                Icon(
-                                    imageVector = if (weapon.id in favoriteIds) {
-                                        Icons.Outlined.Favorite
-                                    } else {
-                                        Icons.Outlined.FavoriteBorder
-                                    },
-                                    contentDescription = null,
-                                )
-                            }
-                            IconButton(
-                                onClick = { onEdit(weapon) },
-                                modifier = Modifier.semantics {
-                                    contentDescription = "Editar ${weapon.name}"
-                                },
-                            ) {
-                                Icon(Icons.Outlined.Edit, contentDescription = null)
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    details?.let { weapon ->
-        WeaponDetailsDialog(weapon = weapon, onDismiss = { details = null })
     }
 }
 
@@ -562,46 +527,6 @@ private fun ComparisonTab(snapshot: ArsenalSnapshot, loadouts: List<ArsenalLoado
                     style = MaterialTheme.typography.bodySmall,
                     color = MutedText,
                 )
-            }
-        }
-    }
-}
-
-@Composable
-private fun RecommendationsTab(
-    snapshot: ArsenalSnapshot,
-    onSave: (RecommendedLoadout) -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (snapshot.recommendations.isEmpty()) {
-            EmptyDataCard(
-                "Nenhuma recomendação verificada",
-                "Recomendações só aparecem quando fornecidas por uma fonte identificada; nenhuma foi criada artificialmente.",
-            )
-        } else {
-            snapshot.recommendations.forEach { recommendation ->
-                val weapon = snapshot.weapons.firstOrNull { it.id == recommendation.weaponId }
-                val attachments = snapshot.attachments
-                    .filter { it.id in recommendation.attachmentIds }
-                    .joinToString { it.name }
-                HudCard {
-                    HudCardContent {
-                        Text(recommendation.name, style = MaterialTheme.typography.titleMedium, color = PrimaryText)
-                        Text(weapon?.name ?: "Arma não encontrada", color = MutedText)
-                        Text(attachments.ifBlank { "Acessórios não especificados" }, color = MutedText)
-                        StatusBadge(recommendation.provenance.status.label)
-                        Text(
-                            "Fonte: ${recommendation.provenance.sourceName} · ${updatedDate(recommendation.provenance.updatedAtEpochMillis)}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MutedText,
-                        )
-                        Button(
-                            onClick = { onSave(recommendation) },
-                            enabled = weapon != null,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { Text("Salvar como loadout") }
-                    }
-                }
             }
         }
     }
@@ -816,7 +741,7 @@ private fun LoadoutEditorDialog(
 }
 
 @Composable
-private fun WeaponDetailsDialog(weapon: ArsenalWeapon, onDismiss: () -> Unit) {
+internal fun WeaponDetailsDialog(weapon: ArsenalWeapon, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(weapon.name) },
@@ -860,17 +785,18 @@ private fun ComparisonRow(label: String, first: Double?, second: Double?) {
 }
 
 @Composable
-private fun <T> EnumPicker(
+internal fun <T> EnumPicker(
     label: String,
     values: List<T>,
     selected: T?,
     text: (T) -> String,
+    emptyText: String = "Selecione",
     onSelected: (T) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     Column {
         OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
-            Text("$label: ${selected?.let(text) ?: "Selecione"}")
+            Text("$label: ${selected?.let(text) ?: emptyText}")
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             values.forEach { value ->
@@ -887,7 +813,7 @@ private fun <T> EnumPicker(
 }
 
 @Composable
-private fun EditorDialog(
+internal fun EditorDialog(
     title: String,
     onDismiss: () -> Unit,
     onSave: () -> Unit,
@@ -910,7 +836,7 @@ private fun EditorDialog(
 }
 
 @Composable
-private fun EmptyDataCard(title: String, message: String) {
+internal fun EmptyDataCard(title: String, message: String) {
     HudCard {
         HudCardContent {
             Text(title, style = MaterialTheme.typography.titleMedium, color = PrimaryText)
@@ -920,5 +846,5 @@ private fun EmptyDataCard(title: String, message: String) {
     }
 }
 
-private fun updatedDate(epochMillis: Long): String =
+internal fun updatedDate(epochMillis: Long): String =
     DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(epochMillis))

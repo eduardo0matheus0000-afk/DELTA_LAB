@@ -146,6 +146,11 @@ class ArsenalDataTest {
     )
 
     private class MemorySnapshotStore(var value: ArsenalSnapshot = ArsenalSnapshot()) : ArsenalSnapshotStore {
+        private var base = ArsenalSnapshot()
+        override fun readCatalogBase() = base
+        override fun writeCatalogBase(snapshot: ArsenalSnapshot) {
+            base = snapshot
+        }
         override fun read(): ArsenalSnapshot = value
         override fun write(snapshot: ArsenalSnapshot) {
             value = snapshot
@@ -162,6 +167,11 @@ class ArsenalDataTest {
         override fun readFavoriteWeaponIds() = favorites
         override fun writeFavoriteWeaponIds(ids: Set<String>) {
             favorites = ids
+        }
+        private var buildFavorites = emptySet<String>()
+        override fun readFavoriteBuildIds() = buildFavorites
+        override fun writeFavoriteBuildIds(ids: Set<String>) {
+            buildFavorites = ids
         }
     }
 }

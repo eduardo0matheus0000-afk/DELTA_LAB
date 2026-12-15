@@ -69,6 +69,10 @@ data class RecommendedLoadout(
     val weaponId: String,
     val attachmentIds: Set<String>,
     val provenance: DataProvenance,
+    val modes: Set<GameMode> = emptySet(),
+    val edition: GameEdition = GameEdition.UNKNOWN,
+    val gameVersion: String = "",
+    val buildCode: String = "",
 )
 
 data class ArsenalSnapshot(
@@ -92,6 +96,8 @@ data class ArsenalLoadout(
 interface ArsenalSnapshotStore {
     fun read(): ArsenalSnapshot
     fun write(snapshot: ArsenalSnapshot)
+    fun readCatalogBase(): ArsenalSnapshot
+    fun writeCatalogBase(snapshot: ArsenalSnapshot)
 }
 
 interface ArsenalLoadoutStore {
@@ -99,6 +105,8 @@ interface ArsenalLoadoutStore {
     fun writeLoadouts(loadouts: List<ArsenalLoadout>)
     fun readFavoriteWeaponIds(): Set<String>
     fun writeFavoriteWeaponIds(ids: Set<String>)
+    fun readFavoriteBuildIds(): Set<String>
+    fun writeFavoriteBuildIds(ids: Set<String>)
 }
 
 fun interface RemoteArsenalDataSource {
@@ -117,6 +125,17 @@ class ArsenalRepository(
     fun snapshot(): ArsenalSnapshot = snapshotStore.read()
 
     fun saveSnapshot(snapshot: ArsenalSnapshot) = snapshotStore.write(snapshot)
+
+    /** Aplica o catálogo embutido no APK somente se ele for mais novo que o já aplicado. */
+    fun applyBundled(bundled: ArsenalSnapshot): ArsenalSnapshot =
+        if (bundled.version > snapshot().version) applyCatalog(bundled) else snapshot()
+
+    private fun applyCatalog(incoming: ArsenalSnapshot): ArsenalSnapshot {
+        val result = CatalogMerge.merge(snapshot(), snapshotStore.readCatalogBase(), incoming)
+        snapshotStore.write(result.merged)
+        snapshotStore.writeCatalogBase(result.base)
+        return result.merged
+    }
 
     fun loadouts(): List<ArsenalLoadout> = loadoutStore.readLoadouts()
 
@@ -142,23 +161,21 @@ class ArsenalRepository(
         loadoutStore.writeFavoriteWeaponIds(ids)
     }
 
+    fun favoriteBuildIds(): Set<String> = loadoutStore.readFavoriteBuildIds()
+
+    fun setBuildFavorite(id: String, favorite: Boolean) {
+        val ids = favoriteBuildIds()
+        loadoutStore.writeFavoriteBuildIds(if (favorite) ids + id else ids - id)
+    }
+
     suspend fun refreshFromRemote(): ArsenalSnapshot {
         val source = remoteDataSource
             ?: throw IOException("Nenhuma fonte remota de catálogo foi configurada.")
         val next = source.fetchSnapshot()
-        val current = snapshot()
-        if (next.version < current.version) {
+        if (next.version < snapshot().version) {
             throw IOException("A versão remota é anterior à versão local.")
         }
-        val merged = next.copy(
-            weapons = next.weapons + current.weapons.filterNot { local -> next.weapons.any { it.id == local.id } },
-            attachments = next.attachments +
-                current.attachments.filterNot { local -> next.attachments.any { it.id == local.id } },
-            recommendations = next.recommendations +
-                current.recommendations.filterNot { local -> next.recommendations.any { it.id == local.id } },
-        )
-        snapshotStore.write(merged)
-        return merged
+        return applyCatalog(next)
     }
 }
 
@@ -171,6 +188,17 @@ class SharedPreferencesArsenalStore(
 
     override fun write(snapshot: ArsenalSnapshot) {
         if (!preferences.edit().putString(KEY_SNAPSHOT, ArsenalDataCodec.encodeSnapshot(snapshot)).commit()) {
+            throw IOException("Não foi possível salvar o catálogo local.")
+        }
+    }
+
+    override fun readCatalogBase(): ArsenalSnapshot =
+        preferences.getString(KEY_CATALOG_BASE, null)?.let(ArsenalDataCodec::decodeSnapshot)
+            ?: ArsenalSnapshot()
+
+    override fun writeCatalogBase(snapshot: ArsenalSnapshot) {
+        val encoded = ArsenalDataCodec.encodeSnapshot(snapshot)
+        if (!preferences.edit().putString(KEY_CATALOG_BASE, encoded).commit()) {
             throw IOException("Não foi possível salvar o catálogo local.")
         }
     }
@@ -194,10 +222,21 @@ class SharedPreferencesArsenalStore(
         }
     }
 
+    override fun readFavoriteBuildIds(): Set<String> =
+        preferences.getString(KEY_FAVORITE_BUILDS, null)?.let(ArsenalDataCodec::decodeStringSet) ?: emptySet()
+
+    override fun writeFavoriteBuildIds(ids: Set<String>) {
+        if (!preferences.edit().putString(KEY_FAVORITE_BUILDS, ArsenalDataCodec.encodeStringSet(ids)).commit()) {
+            throw IOException("Não foi possível salvar as builds favoritas.")
+        }
+    }
+
     private companion object {
         const val KEY_SNAPSHOT = "arsenal_snapshot_v1"
+        const val KEY_CATALOG_BASE = "arsenal_catalog_base_v1"
         const val KEY_LOADOUTS = "arsenal_loadouts_v1"
         const val KEY_FAVORITES = "arsenal_favorites_v1"
+        const val KEY_FAVORITE_BUILDS = "arsenal_favorite_builds_v1"
     }
 }
 
@@ -263,6 +302,10 @@ internal object ArsenalDataCodec {
                     recommendation.provenance.sourceName,
                     recommendation.provenance.sourceUrl,
                     recommendation.provenance.updatedAtEpochMillis.toString(),
+                    encodeIds(recommendation.modes.mapTo(mutableSetOf()) { it.name }),
+                    recommendation.edition.name,
+                    recommendation.gameVersion,
+                    recommendation.buildCode,
                 ),
             )
         }
@@ -324,7 +367,8 @@ internal object ArsenalDataCodec {
                         )
                     }
                     "R" -> {
-                        require(fields.size == 9)
+                        // 9 campos: registros salvos antes do catálogo de builds.
+                        require(fields.size == 9 || fields.size == 13)
                         recommendations += RecommendedLoadout(
                             id = fields[1],
                             name = fields[2],
@@ -336,6 +380,11 @@ internal object ArsenalDataCodec {
                                 sourceUrl = fields[7],
                                 updatedAtEpochMillis = fields[8].toLong(),
                             ),
+                            modes = fields.getOrNull(9)?.let(::decodeIds).orEmpty()
+                                .mapTo(mutableSetOf()) { GameMode.valueOf(it) },
+                            edition = fields.getOrNull(10)?.let(GameEdition::valueOf) ?: GameEdition.UNKNOWN,
+                            gameVersion = fields.getOrNull(11).orEmpty(),
+                            buildCode = fields.getOrNull(12).orEmpty(),
                         )
                     }
                     else -> throw IllegalArgumentException("Tipo de registro inválido.")
