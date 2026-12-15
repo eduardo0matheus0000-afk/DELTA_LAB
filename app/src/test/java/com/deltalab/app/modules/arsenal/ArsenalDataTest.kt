@@ -146,6 +146,11 @@ class ArsenalDataTest {
     )
 
     private class MemorySnapshotStore(var value: ArsenalSnapshot = ArsenalSnapshot()) : ArsenalSnapshotStore {
+        private var base = ArsenalSnapshot()
+        override fun readCatalogBase() = base
+        override fun writeCatalogBase(snapshot: ArsenalSnapshot) {
+            base = snapshot
+        }
         override fun read(): ArsenalSnapshot = value
         override fun write(snapshot: ArsenalSnapshot) {
             value = snapshot

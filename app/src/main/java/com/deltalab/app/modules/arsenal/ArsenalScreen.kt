@@ -38,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -53,6 +54,7 @@ import com.deltalab.core.designsystem.StatusBadge
 import java.io.IOException
 import java.text.DateFormat
 import java.util.Date
+import kotlinx.coroutines.launch
 
 private val arsenalTabs = listOf("Armas", "Acessórios", "Loadouts", "Comparar", "Builds")
 
@@ -64,7 +66,10 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
             context.getSharedPreferences("delta_lab_arsenal", Context.MODE_PRIVATE),
         )
     }
-    val repository = remember(store) { ArsenalRepository(store, store) }
+    val repository = remember(store) { ArsenalRepository(store, store, GitHubCatalogSource()) }
+    val scope = rememberCoroutineScope()
+    var syncStatus by remember { mutableStateOf("atualização ainda não verificada") }
+    var syncing by remember { mutableStateOf(false) }
     var snapshot by remember { mutableStateOf(ArsenalSnapshot()) }
     var loadouts by remember { mutableStateOf(emptyList<ArsenalLoadout>()) }
     var favoriteWeaponIds by remember { mutableStateOf(emptySet<String>()) }
@@ -81,15 +86,32 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
     var addingAttachment by remember { mutableStateOf(false) }
     var addingLoadout by remember { mutableStateOf(false) }
 
+    suspend fun syncCatalog() {
+        if (syncing) return
+        syncing = true
+        syncStatus = "verificando atualizações…"
+        syncStatus = try {
+            snapshot = repository.refreshFromRemote()
+            "atualizado pela internet"
+        } catch (exception: IOException) {
+            "sem atualização: ${exception.message ?: "falha de conexão"}"
+        } finally {
+            syncing = false
+        }
+    }
+
     LaunchedEffect(repository) {
         try {
-            snapshot = repository.addBundledRecords()
+            val bundled = context.assets.open("catalog.tsv").bufferedReader().use { it.readText() }
+            snapshot = repository.applyBundled(CatalogFile.parse(bundled))
             loadouts = repository.loadouts()
             favoriteWeaponIds = repository.favoriteWeaponIds()
             favoriteBuildIds = repository.favoriteBuildIds()
         } catch (exception: IOException) {
             errorMessage = exception.message ?: "Não foi possível ler os dados locais."
+            return@LaunchedEffect
         }
+        syncCatalog()
     }
 
     fun storeAction(action: () -> Unit): Boolean {
@@ -123,10 +145,13 @@ fun ArsenalScreen(modifier: Modifier = Modifier) {
             Text(
                 "Catálogo v${snapshot.version} · ${snapshot.sourceName}" +
                     (snapshot.updatedAtEpochMillis?.let { " · ${updatedDate(it)}" } ?: "") +
-                    " · sincronização remota não configurada",
+                    " · $syncStatus",
                 style = MaterialTheme.typography.labelSmall,
                 color = MutedText,
             )
+            TextButton(onClick = { scope.launch { syncCatalog() } }, enabled = !syncing) {
+                Text("Atualizar catálogo")
+            }
         }
         item {
             ScrollableTabRow(selectedTabIndex = selectedTab, edgePadding = 0.dp) {

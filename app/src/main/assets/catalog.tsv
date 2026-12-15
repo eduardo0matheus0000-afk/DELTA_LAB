@@ -1,0 +1,99 @@
+# Catálogo do DELTA LAB. Campos separados por TAB.
+# V versão | S fonte nome url data | W id nome categoria fonte
+# B id armaId nome modos edição código fonte peças(SLOT:Nome|...)
+V	2
+S	overdrive	Overdrive (26/10/2026, anterior à S12)	https://gameoverdrive.com.br/delta-force-montar-armas-importar-codigos/	2026-10-26
+S	tipsmake	TipsMake (sem data; consultado em 14/12/2026)	https://tipsmake.com/top-codes-for-the-best-weapon-setup-in-garena-delta-force	2026-12-14
+S	ameblo	Ameblo epicpine99 (S12, atualizado em 04/12/2026; edição não informada)	https://ameblo.jp/epicpine99/entry-12901760781.html	2026-12-04
+S	bittopup1209	BitTopup (compartilhado em 09/12/2026; edição não informada)	https://bittopup.com/article/k416-delta-force-build-codes-warfare-operations	2026-12-09
+S	bittopup1121	BitTopup (compartilhado em 21/11/2026; edição não informada)	https://bittopup.com/article/k416-delta-force-build-codes-warfare-operations	2026-11-21
+S	zillion	Zilliongamer (13/12/2026; edição não informada)	https://zilliongamer.com/delta-force/c/weapons/best-m4a1-build-delta-force	2026-12-13
+S	ak	Sportskeeda (sem data; edição não informada)	https://sportskeeda.com/esports/best-ak-12-build-delta-force	2026-12-14
+S	ci	Sportskeeda (sem data; edição não informada)	https://www.sportskeeda.com/esports/best-ci-19-build-delta-force	2026-12-14
+S	sg	Dexerto (07/01/2025; edição não informada)	https://www.dexerto.com/gaming/best-sg552-loadout-in-delta-force-meta-build-and-import-code-3023687/	2025-01-07
+S	smg	Dexerto (06/01/2025; edição não informada)	https://www.dexerto.com/gaming/best-smg-45-loadout-in-delta-force-meta-build-and-import-code-3022459/	2025-01-06
+S	gr	Game Rant (11/12/2024; edição não informada)	https://gamerant.com/delta-force-best-assault-rifles-car15-aks74-scarh-m4a1-qbz-aug-build/	2024-12-11
+S	tb_ci	TopBuilds (S12, 07/12/2026; edição não informada)	https://topbuilds.gg/delta-force/weapons/ci-19/	2026-12-07
+S	tb_akm	TopBuilds (S12, 23/11/2026; edição não informada)	https://topbuilds.gg/delta-force/weapons/akm/	2026-11-23
+S	tb_k437	TopBuilds (S12, 25/11/2026; edição não informada)	https://topbuilds.gg/delta-force/weapons/k437/	2026-11-25
+S	tb_m7	TopBuilds (S12, 25/11/2026; edição não informada)	https://topbuilds.gg/delta-force/weapons/m7/	2026-11-25
+W	bundled-weapon-m4a1	M4A1	ASSAULT_RIFLE	overdrive
+W	bundled-weapon-ak-12	AK-12	ASSAULT_RIFLE	tipsmake
+W	bundled-weapon-aug	AUG	ASSAULT_RIFLE	tipsmake
+W	bundled-weapon-sg552	SG552	ASSAULT_RIFLE	tipsmake
+W	bundled-weapon-ci-19	CI-19	ASSAULT_RIFLE	tipsmake
+W	bundled-weapon-smg-45	SMG-45	SUBMACHINE_GUN	tipsmake
+W	bundled-weapon-an-94	AN-94	ASSAULT_RIFLE	ameblo
+W	bundled-weapon-car-15	CAR-15	ASSAULT_RIFLE	ameblo
+W	bundled-weapon-aks-74	AKS-74	ASSAULT_RIFLE	ameblo
+W	bundled-weapon-k416	K416	ASSAULT_RIFLE	ameblo
+W	bundled-weapon-scar-h	SCAR-H	BATTLE_RIFLE	ameblo
+W	bundled-weapon-m7	M7	BATTLE_RIFLE	ameblo
+W	bundled-weapon-ptr-32	PTR-32	ASSAULT_RIFLE	ameblo
+W	bundled-weapon-as-val	AS Val	ASSAULT_RIFLE	ameblo
+W	bundled-weapon-kc-17	KC-17	ASSAULT_RIFLE	ameblo
+W	bundled-weapon-rm277	RM277	ASSAULT_RIFLE	ameblo
+W	bundled-weapon-ar-57	AR-57	ASSAULT_RIFLE	ameblo
+W	bundled-weapon-mdr	MDR	ASSAULT_RIFLE	ameblo
+W	bundled-weapon-vityaz	Vityaz	SUBMACHINE_GUN	ameblo
+W	bundled-weapon-mp5	MP5	SUBMACHINE_GUN	ameblo
+W	bundled-weapon-sr-3m	SR-3M	ASSAULT_RIFLE	ameblo
+W	bundled-weapon-qcq171	QCQ171	SUBMACHINE_GUN	ameblo
+W	bundled-weapon-mk4	MK4	SUBMACHINE_GUN	ameblo
+W	bundled-weapon-mp7	MP7	SUBMACHINE_GUN	ameblo
+W	bundled-weapon-psg-1	PSG-1	MARKSMAN_RIFLE	ameblo
+W	bundled-weapon-725	725	SHOTGUN	ameblo
+W	bundled-weapon-m249	M249	LIGHT_MACHINE_GUN	ameblo
+W	bundled-weapon-pkm	PKM	LIGHT_MACHINE_GUN	ameblo
+W	bundled-weapon-m250	M250	LIGHT_MACHINE_GUN	ameblo
+W	bundled-weapon-akm	AKM	ASSAULT_RIFLE	tb_akm
+W	bundled-weapon-k437	K437	ASSAULT_RIFLE	tb_k437
+B	bundled-build-m4a1-warfare	bundled-weapon-m4a1	M4A1 · Guerra	WARFARE	GARENA_MOBILE	M4A1 Assault Rifle-Warfare-6LNRCVO0FPHT1TKSPQS4I	overdrive	
+B	bundled-build-ak-12-warfare	bundled-weapon-ak-12	AK-12 · Guerra	WARFARE	GARENA_MOBILE	AK-12 Assault Rifle-Warfare-6GTCHU809B793ILS11ON5	tipsmake	
+B	bundled-build-aug-warfare	bundled-weapon-aug	AUG · Guerra	WARFARE	GARENA_MOBILE	AUG Assault Rifle-Warfare-6F5I6RO09B793ILS11ON5	tipsmake	
+B	bundled-build-sg552-warfare	bundled-weapon-sg552	SG552 · Guerra	WARFARE	GARENA_MOBILE	SG552 Assault Rifle-Warfare-6F577V409B793ILS11ON5	tipsmake	
+B	bundled-build-ci-19-warfare	bundled-weapon-ci-19	CI-19 · Guerra	WARFARE	GARENA_MOBILE	CI-19 Assault Rifle-Warfare-6FC4LL009B793ILS11ON5	tipsmake	
+B	bundled-build-smg-45-warfare	bundled-weapon-smg-45	SMG-45 · Guerra	WARFARE	GARENA_MOBILE	SMG-45 Submachine Gun-Warfare-6FC4HF009B793ILS11ON5	tipsmake	
+B	bundled-reference-m4a1-guerra	bundled-weapon-m4a1	M4A1 · Acessórios · Guerra	WARFARE	UNKNOWN		zillion	MUZZLE:Spiral Fire Flash Hider|MAGAZINE:5.56x45 30-Round Polymer Mag|BARREL:AR Gabriel Long Barrel Combo|OTHER:KC Houndguard x6|SIGHT:Reflex Sight|STOCK:Restricted Zone Integral Stock|OTHER:Badger Small Mag Assist|GRIP:Folding Grip
+B	bundled-reference-m4a1-operacoes	bundled-weapon-m4a1	M4A1 · Acessórios · Operações	OPERATIONS	UNKNOWN		zillion	MUZZLE:Silent Suppressor|MAGAZINE:M4 45-Round Extended Mag|BARREL:AR Gabriel Long Barrel Combo|OTHER:KC Houndguard x6|SIGHT:Reflex Sight|STOCK:Restricted Zone Integral Stock|OTHER:Badger Small Mag Assist|GRIP:Folding Grip
+B	bundled-reference-ak-12	bundled-weapon-ak-12	AK-12 · Acessórios		UNKNOWN		ak	MUZZLE:Sandstorm Vertical Compensator|BARREL:AK-12 Elite Bipod Long Barrel|GRIP:Secret Order Bevel Foregrip|STOCK:UR Spec Ops Tactical Stock|GRIP:AK Skeleton Foregrip|MAGAZINE:AKS-74 45-Round Extended Mag|OTHER:Badger Small Mag Assist (Black)|SIGHT:Cobra Accuracy Sight|OTHER:DBAL-X2 Purple Laser-Light Combo|OTHER:DD Python Handguard
+B	bundled-reference-aug	bundled-weapon-aug	AUG · Acessórios		UNKNOWN		gr	BARREL:AUG Vanguard|MUZZLE:Sandstorm Vertical Compensator|GRIP:RK-0 Foregrip|STOCK:AUG Stock Pad|OTHER:Universal Cheek Pad
+B	bundled-reference-sg552	bundled-weapon-sg552	SG552 · Acessórios		UNKNOWN		sg	GRIP:K1 Elite Bevel Foregrip|MUZZLE:Sandstorm Vertical Compensator|OTHER:KC Hound Handguard|BARREL:SG552 Knight Heavy Barrel|SIGHT:OSIGHT Red Dot|STOCK:416 Stable Stock|GRIP:AR Heavy Tower Grip|GRIP:Balanced Grip Base|MAGAZINE:45-Round Extended Mag|OTHER:Small Mag Assist (Black)
+B	bundled-reference-smg-45	bundled-weapon-smg-45	SMG-45 · Acessórios		UNKNOWN		smg	MUZZLE:Sandstorm Vertical Compensator|GRIP:K1 Elite Bevel Foregrip|BARREL:G-45 Fission Long Barrel|OTHER:Ranger Handguard|SIGHT:OSIGHT Red Dot|STOCK:416 Stable Stock|GRIP:AR Heavy Tower Grip|GRIP:Balanced Grip Base|OTHER:Hornet SMG Mag Assist (Black)
+B	bundled-reference-ci-19	bundled-weapon-ci-19	CI-19 · Acessórios		UNKNOWN		ci	MUZZLE:Poseidon Flash Hider|BARREL:SR-3M Cast Steel Tactical Barrel|GRIP:Resonant Ergonomic Grip|GRIP:New Type Vanguard Light Grip|STOCK:416 Stable Stock|OTHER:New High-Speed Gas Block|MAGAZINE:5.8 Newtype 60-Round Drum Mag|SIGHT:Panoramic Red Dot Sight|OTHER:LA-3C Green Laser-Light Combo|OTHER:Ranger Handguard
+B	s12-ameblo-an-94-1	bundled-weapon-an-94	AN-94 · Guerra S12 #1	WARFARE	UNKNOWN	AN-94 Assault Rifle-Warfare-6M4V10K0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-car-15-1	bundled-weapon-car-15	CAR-15 · Guerra S12 #1	WARFARE	UNKNOWN	CAR-15 Assault Rifle-Warfare-6LA9SLK0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-aks-74-1	bundled-weapon-aks-74	AKS-74 · Guerra S12 #1	WARFARE	UNKNOWN	AKS-74 Assault Rifle-Warfare-6LAAVCG0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-sg552-1	bundled-weapon-sg552	SG552 · Guerra S12 #1	WARFARE	UNKNOWN	SG552 Assault Rifle-Warfare-6LDKN4S0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-sg552-2	bundled-weapon-sg552	SG552 · Guerra S12 #2	WARFARE	UNKNOWN	SG552 Assault Rifle-Warfare-6LDKO500FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-k416-1	bundled-weapon-k416	K416 · Guerra S12 #1	WARFARE	UNKNOWN	K416 Assault Rifle-Warfare-6LDKRDS0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-k416-2	bundled-weapon-k416	K416 · Guerra S12 #2	WARFARE	UNKNOWN	K416 Assault Rifle-Warfare-6LDKSAK0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-scar-h-1	bundled-weapon-scar-h	SCAR-H · Guerra S12 #1	WARFARE	UNKNOWN	SCAR-H Battle Rifle-Warfare-6LDKVA80FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-m7-1	bundled-weapon-m7	M7 · Guerra S12 #1	WARFARE	UNKNOWN	M7 Battle Rifle-Warfare-6LAB4M40FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-ptr-32-1	bundled-weapon-ptr-32	PTR-32 · Guerra S12 #1	WARFARE	UNKNOWN	PTR-32 Assault Rifle-Warfare-6LPOCA40FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-as-val-1	bundled-weapon-as-val	AS Val · Guerra S12 #1	WARFARE	UNKNOWN	AS Val Assault Rifle-Warfare-6LDKSVO0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-kc-17-1	bundled-weapon-kc-17	KC-17 · Guerra S12 #1	WARFARE	UNKNOWN	KC-17 Assault Rifle-Warfare-6LDKPC00FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-aug-1	bundled-weapon-aug	AUG · Guerra S12 #1	WARFARE	UNKNOWN	AUG Assault Rifle-Warfare-6LAB7O40FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-rm277-1	bundled-weapon-rm277	RM277 · Guerra S12 #1	WARFARE	UNKNOWN	RM277-Warfare-6LBTRRG0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-ar-57-1	bundled-weapon-ar-57	AR-57 · Guerra S12 #1	WARFARE	UNKNOWN	AR-57 Assault Rifle-Warfare-6LDKQCK0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-mdr-1	bundled-weapon-mdr	MDR · Guerra S12 #1	WARFARE	UNKNOWN	MDR Assault Rifle-Warfare-6M4V43G0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-vityaz-1	bundled-weapon-vityaz	Vityaz · Guerra S12 #1	WARFARE	UNKNOWN	Vityaz Submachine Gun-Warfare-6LBIEEK0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-mp5-1	bundled-weapon-mp5	MP5 · Guerra S12 #1	WARFARE	UNKNOWN	MP5 Submachine Gun-Warfare-6LBICPO0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-sr-3m-1	bundled-weapon-sr-3m	SR-3M · Guerra S12 #1	WARFARE	UNKNOWN	SR-3M Compact Assault Rifle-Warfare-6LBIHFG0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-qcq171-1	bundled-weapon-qcq171	QCQ171 · Guerra S12 #1	WARFARE	UNKNOWN	QCQ171 Submachine Gun-Warfare-6LBIKBK0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-mk4-1	bundled-weapon-mk4	MK4 · Guerra S12 #1	WARFARE	UNKNOWN	MK4 Submachine Gun-Warfare-6LHHTFG0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-mp7-1	bundled-weapon-mp7	MP7 · Guerra S12 #1	WARFARE	UNKNOWN	MP7 Submachine Gun-Warfare-6LABGF40FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-psg-1-1	bundled-weapon-psg-1	PSG-1 · Guerra S12 #1	WARFARE	UNKNOWN	PSG-1 Marksman Rifle-Warfare-6LHHV3C0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-725-1	bundled-weapon-725	725 · Guerra S12 #1	WARFARE	UNKNOWN	725 Double-Barrel Shotgun-Warfare-6LDL0H80FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-m249-1	bundled-weapon-m249	M249 · Guerra S12 #1	WARFARE	UNKNOWN	M249 Light Machine Gun-Warfare-6LDKIGC0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-m249-2	bundled-weapon-m249	M249 · Guerra S12 #2	WARFARE	UNKNOWN	M249 Light Machine Gun-Warfare-6LDKJTC0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-pkm-1	bundled-weapon-pkm	PKM · Guerra S12 #1	WARFARE	UNKNOWN	PKM General Machine Gun-Warfare-6LBILRK0FNQC2NHNN1ECE	ameblo	
+B	s12-ameblo-m250-1	bundled-weapon-m250	M250 · Guerra S12 #1	WARFARE	UNKNOWN	M250 General Machine Gun-Warfare-6LABDRO0FNQC2NHNN1ECE	ameblo	
+B	s12-k416-1209	bundled-weapon-k416	K416 · Guerra 09/12	WARFARE	UNKNOWN	K416 Assault Rifle-Warfare-6M6BRC80FDH54579O7R16	bittopup1209	
+B	s12-k416-1121	bundled-weapon-k416	K416 · Guerra 21/11	WARFARE	UNKNOWN	K416 Assault Rifle-Warfare-6M0D89O0FDJD1GJFBH6T3	bittopup1121	
+B	s12-ci19-guerra	bundled-weapon-ci-19	CI-19 · Acessórios S12	WARFARE	UNKNOWN		tb_ci	BARREL:New Leviathan Tactical Long Barrel|MUZZLE:Advanced Multi-Caliber Suppressor|OTHER:New Stabilizing Gas Block|OTHER:DD Python Handguard|STOCK:416 Stable Stock|GRIP:New Type Samurai Heavy Grip|OTHER:Badger Small Mag Assist|GRIP:X25U Angled Combat Grip|SIGHT:Reflex Sight
+B	s12-akm-guerra	bundled-weapon-akm	AKM · Acessórios S12	WARFARE	UNKNOWN		tb_akm	MUZZLE:Sandstorm Vertical Compensator|BARREL:AKM Beaver Long Barrel Combo|OTHER:DD Python Handguard|STOCK:AK Polymer Stock|STOCK:AK Stock Recoil Pad|GRIP:AK Heavy Tower Grip|GRIP:Balanced Grip Base|MAGAZINE:AKM 30-Round Polymer Mag|OTHER:Coyote Medium P.Mag Assist|GRIP:RK-0 Foregrip|SIGHT:Mini Red Dot
+B	s12-k437-guerra	bundled-weapon-k437	K437 · Acessórios S12 Guerra	WARFARE	UNKNOWN		tb_k437	BARREL:K437 Lancer Long Barrel Combo|MUZZLE:Sandstorm Vertical Compensator|GRIP:X25U Angled Combat Grip|GRIP:Invasion Rear Grip|STOCK:UR Spec Ops Tactical Stock|OTHER:Hornet Handguard Panel|OTHER:DBAL-X2 Purple Laser-Light Combo|OTHER:Badger Small Mag Assist|SIGHT:Panoramic Red Dot Sight
+B	s12-k437-operacoes	bundled-weapon-k437	K437 · Acessórios S12 Operações	OPERATIONS	UNKNOWN		tb_k437	BARREL:K437 Broken Blade Short Barrel Combo|MUZZLE:Sandstorm Vertical Compensator|GRIP:Resonant Ergonomic Grip|GRIP:Invasion Rear Grip|STOCK:Practical Tactical Stock|SIGHT:Combat Red Dot Sight
+B	s12-m7-guerra	bundled-weapon-m7	M7 · Acessórios S12 Guerra	WARFARE	UNKNOWN		tb_m7	MUZZLE:M7 Practical Suppressor|STOCK:MRGS Skeleton Stock|GRIP:AR Heavy Tower Grip|GRIP:Balanced Grip Base|OTHER:Grizzly Full P.Mag Assist|GRIP:RK-0 Foregrip|BARREL:M7 Practical Long Barrel Combo|OTHER:DD Python Handguard|SIGHT:Reflex Sight
+B	s12-m7-operacoes	bundled-weapon-m7	M7 · Acessórios S12 Operações	OPERATIONS	UNKNOWN		tb_m7	MUZZLE:M7 Practical Suppressor|STOCK:MRGS Skeleton Stock|GRIP:AR Heavy Tower Grip|GRIP:Balanced Grip Base|OTHER:Grizzly Full P.Mag Assist|GRIP:RK-0 Foregrip|BARREL:M7 Lizard Short Barrel|OTHER:KC Hound Handguard|SIGHT:Cobra Accuracy Sight

@@ -467,6 +467,6 @@ private fun AboutScreen() {
         item { InfoPanel("DELTA LAB ${BuildConfig.VERSION_NAME}", "Aplicativo Android independente para pesquisa e simulação em ambientes próprios ou autorizados.") }
         item { InfoPanel("Créditos", "Projeto DELTA LAB. Ícones do conjunto Material Design. Marca Δ original, sem afiliação a produtos ou marcas de terceiros.") }
         item { InfoPanel("Documentação", "Consulte README.md, DOCUMENTATION.md, ARCHITECTURE.md e BUILD_GUIDE.md no repositório.") }
-        item { InfoPanel("Licença e privacidade", "Esta versão não contém serviços de rede, telemetria nem solicita permissões sensíveis.") }
+        item { InfoPanel("Licença e privacidade", "A internet é usada somente para baixar o catálogo do Arsenal no GitHub. Sem telemetria, sem envio de dados e sem permissões sensíveis.") }
     }
 }

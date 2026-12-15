@@ -45,6 +45,7 @@ internal fun BuildsTab(
     var filter by remember { mutableStateOf(BuildFilter()) }
     val clipboard = LocalClipboardManager.current
     val builds = BuildCatalog.filter(snapshot, filter, favoriteIds)
+        .sortedByDescending { it.provenance.updatedAtEpochMillis }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Button(onClick = onAdd, modifier = Modifier.fillMaxWidth(), enabled = snapshot.weapons.isNotEmpty()) {
