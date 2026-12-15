@@ -1,6 +1,25 @@
 package com.deltalab.app.modules.arsenal
 
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.IOException
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -16,6 +35,7 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -46,6 +66,21 @@ internal fun WeaponsTab(
     onShowBuilds: (ArsenalWeapon) -> Unit,
 ) {
     val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current.applicationContext
+    var photoVersion by remember { mutableStateOf(0) }
+    var pickingFor by remember { mutableStateOf<String?>(null) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        val weaponId = pickingFor
+        pickingFor = null
+        if (uri != null && weaponId != null) {
+            try {
+                WeaponPhotos.save(context, weaponId, uri)
+                photoVersion++
+            } catch (exception: IOException) {
+                Toast.makeText(context, exception.message ?: "Não foi possível salvar a foto.", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
     var copiedWeaponId by remember { mutableStateOf<String?>(null) }
     var query by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf<WeaponCategory?>(null) }
@@ -106,6 +141,15 @@ internal fun WeaponsTab(
                     pair.forEach { weapon ->
                         WeaponCard(
                             weapon = weapon,
+                            photoVersion = photoVersion,
+                            onPickPhoto = {
+                                pickingFor = weapon.id
+                                picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                            },
+                            onRemovePhoto = {
+                                WeaponPhotos.remove(context, weapon.id)
+                                photoVersion++
+                            },
                             best = BuildCatalog.bestCode(weapon.id, snapshot),
                             buildCount = snapshot.recommendations.count { it.weaponId == weapon.id },
                             favorite = weapon.id in favoriteIds,
@@ -134,6 +178,9 @@ internal fun WeaponsTab(
 @Composable
 private fun WeaponCard(
     weapon: ArsenalWeapon,
+    photoVersion: Int,
+    onPickPhoto: () -> Unit,
+    onRemovePhoto: () -> Unit,
     best: RecommendedLoadout?,
     buildCount: Int,
     favorite: Boolean,
@@ -150,6 +197,37 @@ private fun WeaponCard(
             modifier = Modifier.fillMaxWidth().padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
+            val context = LocalContext.current.applicationContext
+            val photo by produceState<android.graphics.Bitmap?>(null, weapon.id, photoVersion) {
+                value = withContext(Dispatchers.IO) { WeaponPhotos.load(context, weapon.id) }
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(16f / 9f)
+                    .clip(RoundedCornerShape(10.dp))
+                    .clickable(onClickLabel = "Escolher foto de ${weapon.name}", onClick = onPickPhoto),
+            ) {
+                photo?.let { bitmap ->
+                    Image(
+                        bitmap = bitmap.asImageBitmap(),
+                        contentDescription = "Foto de ${weapon.name}",
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop,
+                    )
+                    IconButton(onClick = onRemovePhoto, modifier = Modifier.align(Alignment.TopEnd)) {
+                        Icon(Icons.Outlined.Close, contentDescription = "Remover foto de ${weapon.name}")
+                    }
+                } ?: Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CategoryIcon(weapon.category, MutedText, Modifier.fillMaxSize().padding(8.dp))
+                    Text(
+                        "Toque para colocar sua foto",
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MutedText,
+                    )
+                }
+            }
             Text(weapon.name, style = MaterialTheme.typography.titleLarge, color = PrimaryText, maxLines = 1)
             Text(weapon.category.label, style = MaterialTheme.typography.bodySmall, color = MutedText)
             Row {
