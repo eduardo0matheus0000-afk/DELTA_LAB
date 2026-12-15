@@ -204,7 +204,7 @@ private fun WeaponCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .aspectRatio(16f / 9f)
+                    .aspectRatio(16f / 10f)
                     .clip(RoundedCornerShape(10.dp))
                     .clickable(onClickLabel = "Escolher foto de ${weapon.name}", onClick = onPickPhoto),
             ) {
@@ -218,13 +218,16 @@ private fun WeaponCard(
                     IconButton(onClick = onRemovePhoto, modifier = Modifier.align(Alignment.TopEnd)) {
                         Icon(Icons.Outlined.Close, contentDescription = "Remover foto de ${weapon.name}")
                     }
-                } ?: Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CategoryIcon(weapon.category, MutedText, Modifier.fillMaxSize().padding(8.dp))
+                } ?: Column(
+                    Modifier.fillMaxSize(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    CategoryIcon(weapon.category, MutedText, Modifier.weight(1f).fillMaxWidth().padding(8.dp))
                     Text(
-                        "Toque para colocar sua foto",
-                        modifier = Modifier.align(Alignment.BottomCenter),
+                        "Toque para foto",
                         style = MaterialTheme.typography.labelSmall,
                         color = MutedText,
+                        maxLines = 1,
                     )
                 }
             }
